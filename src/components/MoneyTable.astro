@@ -1,0 +1,48 @@
+---
+// The money-flow table: serif amount, Inter label + muted role, right-aligned share.
+export type MoneyRow =
+  | { heading: string }
+  | { amount: number; name: string; role: string; share?: string; highlight?: boolean };
+
+interface Props {
+  rows: MoneyRow[];
+  currency: string;
+  caption: string;
+}
+const { rows, currency, caption } = Astro.props;
+const fmt = (n: number) => n.toLocaleString('en-GB');
+---
+<table class="money">
+  <caption class="visually-hidden">{caption}</caption>
+  <thead class="visually-hidden">
+    <tr><th scope="col">Amount ({currency})</th><th scope="col">Rights holder</th><th scope="col">Share</th></tr>
+  </thead>
+  <tbody>
+    {rows.map((r) =>
+      'heading' in r ? (
+        <tr class="money__sub"><th colspan="3" scope="colgroup"><span class="eyebrow">{r.heading}</span></th></tr>
+      ) : (
+        <tr>
+          <td class:list={['money__amt', 'num', { 'money__amt--hl': r.highlight }]}>{fmt(r.amount)}</td>
+          <td class="money__who"><b>{r.name}</b><span>{r.role}</span></td>
+          <td class="money__pct num">{r.share}</td>
+        </tr>
+      )
+    )}
+  </tbody>
+</table>
+
+<style>
+  .money td, .money th { padding: var(--space-3) 0; border-bottom: var(--rule); vertical-align: top; text-align: left; }
+  .money__amt { font-family: var(--font-display); font-size: var(--text-h3); line-height: 1; width: 7.5rem; }
+  .money__amt--hl { color: var(--color-accent); }
+  .money__who b { display: block; font-weight: 600; }
+  .money__who span { color: var(--color-text-muted); font-size: var(--text-small); }
+  .money__pct { text-align: right !important; color: var(--color-text-muted); font-size: var(--text-small); white-space: nowrap; }
+  .money__sub th { border-bottom: var(--rule-strong); padding-top: var(--space-5); font-weight: inherit; }
+  .money__sub:first-child th { padding-top: 0; }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+</style>

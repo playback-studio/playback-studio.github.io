@@ -1,0 +1,18 @@
+---
+interface Props {
+  index: string;
+  title: string;
+}
+const { index, title } = Astro.props;
+---
+<div class="numbered-col">
+  <span class="index" aria-hidden="true">{index}</span>
+  <h3 class="h4">{title}</h3>
+  <p class="muted small"><slot /></p>
+</div>
+
+<style>
+  .numbered-col { border-top: var(--rule-strong); padding-top: var(--space-4); }
+  .index { display: block; margin-bottom: var(--space-4); }
+  p { margin-top: var(--space-2); }
+</style>

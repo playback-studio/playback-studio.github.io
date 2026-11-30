@@ -1,0 +1,185 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import NumberedColumn from '../components/NumberedColumn.astro';
+import MoneyTable, { type MoneyRow } from '../components/MoneyTable.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import PlayArrow from '../components/PlayArrow.astro';
+import Timeline from '../components/Timeline.astro';
+import { CONTACT_EMAIL, DEMO_HREF } from '../site';
+
+const statementRows: MoneyRow[] = [
+  { amount: 4500, name: 'Artist', role: 'Master owner', share: '75 % of net', highlight: true },
+  { amount: 1500, name: 'Featured artist', role: 'Royalty recipient', share: '25 % of net' },
+  { amount: 1000, name: 'Producer', role: 'Royalty recipient', share: '10 % of gross' },
+];
+
+const flowRows: MoneyRow[] = [
+  { heading: 'Gross — paid before costs are recouped' },
+  { amount: 1000, name: 'Producer', role: 'Royalty recipient', share: '10 % of gross' },
+  { amount: 1000, name: 'Songwriter', role: 'Royalty recipient', share: '10 % of gross' },
+  { amount: 2000, name: 'Costs recouped', role: 'Studio and marketing costs' },
+  { heading: 'Net — paid after costs are recouped' },
+  { amount: 4500, name: 'Artist or label', role: 'Master rights owner', share: '75 % of net', highlight: true },
+  { amount: 1500, name: 'Featured artist', role: 'Royalty recipient', share: '25 % of net' },
+];
+
+const comparison = [
+  { label: 'Revenue covered', them: 'Only income paid out by that distributor', us: 'All income: distributors, PROs, neighbouring rights, licensees and direct sales' },
+  { label: 'Statements', them: 'Separate figures per platform', us: 'One transparent statement per rights holder, including cost recoupment' },
+  { label: 'Service', them: 'Self-serve tool', us: 'Hands-on onboarding and support from a Nordic team' },
+];
+
+const timeline = [
+  { when: 'Week 1', text: 'Demo and scope: your catalogue, sources and rights holders' },
+  { when: 'Week 2', text: 'We connect your distributors, PROs and other income sources', current: true },
+  { when: 'Weeks 3–4', text: 'Splits and recoupable costs set up with our Nordic team' },
+  { when: 'Month 2', text: 'First statements and payouts to every rights holder' },
+];
+---
+<Base>
+  <!-- Hero -->
+  <div class="container hero">
+    <div>
+      <p class="eyebrow">Royalty management</p>
+      <h1 class="display hero__title">One payment in. Every rights holder paid.</h1>
+      <p class="lead muted">
+        Playback collects income from every source, applies your splits and recoupment, and pays everyone
+        involved with one clear statement. <strong class="em">Your music — your business.</strong>
+      </p>
+      <div class="btn-row hero__btns">
+        <Button href={DEMO_HREF}>Book a demo</Button>
+        <Button href="#how-the-money-moves" variant="secondary">See how splits work</Button>
+      </div>
+    </div>
+    <figure class="statement" aria-label="Example statement">
+      <p class="eyebrow">Statement · Q3 2026</p>
+      <p class="stat statement__total num">10,000</p>
+      <p class="statement__caption">SEK received · 6 sources</p>
+      <MoneyTable rows={statementRows} currency="SEK" caption="Example statement: how 10,000 SEK is paid out" />
+      <figcaption class="small muted statement__note">Illustrative example</figcaption>
+    </figure>
+  </div>
+
+  <!-- How it works -->
+  <Section id="how-it-works" eyebrow="How it works" title="From every source to every rights holder">
+    <div class="cols cols--4">
+      <NumberedColumn index="01" title="Connect sources">Distributors, PROs, licensees and direct sales, each in its own format and period.</NumberedColumn>
+      <NumberedColumn index="02" title="Set splits once">At release or track level, including recoupable costs.</NumberedColumn>
+      <NumberedColumn index="03" title="We split and recoup">Gross and net shares are calculated automatically.</NumberedColumn>
+      <NumberedColumn index="04" title="Everyone is paid">Each rights holder is paid with a clear statement.</NumberedColumn>
+    </div>
+  </Section>
+
+  <!-- Money flow -->
+  <Section id="how-the-money-moves" eyebrow="How the money moves" title="10,000 SEK in. Split, recouped and paid out on one statement." variant="alt" wide>
+    <div class="flow">
+      <div class="stack">
+        <p class="stat num">10,000</p>
+        <p class="h4">SEK in royalties, illustrative example</p>
+        <p class="muted small measure">
+          From distribution, physical sales, radio airplay and sync. Producers and songwriters are paid from
+          the gross. Studio and marketing costs are <strong class="em">recouped</strong> (paid back first) before the
+          net is shared between the artist or label and the featured artist.
+        </p>
+      </div>
+      <MoneyTable rows={flowRows} currency="SEK" caption="How 10,000 SEK in royalties is split, recouped and paid" />
+    </div>
+  </Section>
+
+  <!-- Comparison + proof -->
+  <Section id="why-playback" eyebrow="Why Playback" title="We cover every revenue stream, not just the distributor’s" wide>
+    <ComparisonTable them="Typical distributor splits tool" rows={comparison} />
+    <figure class="proof">
+      <blockquote class="quote">“The Playback platform has delivered exactly the level of transparency and accessibility we were looking for.”</blockquote>
+      <figcaption class="proof__by">Benjamin Fauchald &amp; Laurits Winkel, The Bank Records</figcaption>
+    </figure>
+  </Section>
+
+  <!-- Gap → solution -->
+  <Section id="distributors" eyebrow="For distributors" title="One known partner. Every rights holder paid." variant="alt" wide>
+    <div class="gap">
+      <div class="stack">
+        <p class="eyebrow gap__label">The gap</p>
+        <h3 class="h3">An artist wants to keep their masters and sign a distribution deal…</h3>
+        <p class="muted">…but has no one to handle the accounting for producers, co-writers, featured artists and band members.</p>
+      </div>
+      <PlayArrow class="gap__arrow" />
+      <div class="ink-card">
+        <p class="eyebrow">The solution</p>
+        <h3 class="h3">Distribution + Playback royalty management</h3>
+        <ol>
+          <li>The artist keeps their masters</li>
+          <li>The distributor pays one known partner</li>
+          <li>Playback pays everyone involved, with clear statements</li>
+        </ol>
+      </div>
+    </div>
+    <p class="gap__proof measure">
+      Already live with <strong class="em">ADA Denmark</strong>: a signing advantage for the distributor and less admin for everyone.
+    </p>
+  </Section>
+
+  <!-- Getting started: dark band -->
+  <Section id="getting-started" eyebrow="Getting started" title="Live in weeks, not months" variant="dark">
+    <Timeline steps={timeline} />
+    <div class="cta">
+      <p class="lead">We set it up with you, then the statements run themselves. Sit back and relax. Seriously.</p>
+      <div class="btn-row">
+        <Button href={DEMO_HREF}>Book a demo</Button>
+        <Button href={`mailto:${CONTACT_EMAIL}`} variant="secondary">{CONTACT_EMAIL}</Button>
+      </div>
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .hero {
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: var(--space-8); align-items: center;
+    padding-block: var(--space-9) var(--section-y);
+  }
+  .hero__title { margin: var(--space-4) 0 var(--space-5); }
+  .hero__btns { margin-top: var(--space-6); }
+
+  .statement {
+    margin: 0; background: var(--color-surface); border-radius: var(--radius-md);
+    padding: var(--space-6); border: var(--rule);
+  }
+  .statement__total { margin: var(--space-3) 0 var(--space-2); }
+  .statement__caption { font-weight: 600; margin-bottom: var(--space-5); }
+  .statement__note { margin-top: var(--space-3); }
+
+  .cols { display: grid; gap: var(--space-6); }
+  .cols--4 { grid-template-columns: repeat(4, 1fr); }
+
+  .flow { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: var(--space-8); }
+
+  .proof { margin: var(--space-8) 0 0; max-width: 32ch; }
+  .proof__by { margin-top: var(--space-3); font-size: var(--text-small); font-weight: 600; color: var(--color-accent); }
+
+  .gap { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-5); align-items: center; }
+  .gap__label { color: var(--color-text-muted) !important; }
+  .ink-card {
+    background: var(--color-surface-inverse); color: var(--color-text-inverse);
+    padding: var(--space-6); border-radius: var(--radius-md);
+  }
+  .ink-card .eyebrow { color: var(--color-accent-on-dark); }
+  .ink-card .h3 { margin-top: var(--space-3); }
+  .ink-card ol { margin: var(--space-4) 0 0; padding-left: 1.2em; }
+  .ink-card li { padding: var(--space-2) 0; }
+  .ink-card li::marker { color: var(--color-accent-on-dark); font-weight: 600; }
+  .gap__proof { margin-top: var(--space-7); }
+
+  .cta { margin-top: var(--space-8); display: grid; gap: var(--space-5); }
+
+  @media (max-width: 860px) {
+    .hero, .flow, .gap { grid-template-columns: 1fr; }
+    .hero { padding-top: var(--space-7); gap: var(--space-7); }
+    .cols--4 { grid-template-columns: 1fr 1fr; }
+    :global(.gap__arrow) { transform: rotate(90deg); }
+  }
+  @media (max-width: 520px) {
+    .cols--4 { grid-template-columns: 1fr; }
+  }
+</style>

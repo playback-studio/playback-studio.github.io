@@ -1,0 +1,39 @@
+---
+import Button from './Button.astro';
+import { DEMO_HREF } from '../site';
+
+const links = [
+  { href: '/#how-it-works', label: 'How it works' },
+  { href: '/#why-playback', label: 'Why Playback' },
+  { href: '/#distributors', label: 'For distributors' },
+];
+---
+<header class="site-header container">
+  <a class="site-header__logo" href="/" aria-label="Playback, home">
+    <img src="/logo/playback-wordmark-purple.svg" alt="Playback" width="1578" height="355" />
+  </a>
+  <nav class="site-header__nav" aria-label="Main">
+    <ul>
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+    <Button href={DEMO_HREF}>Book a demo</Button>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-5);
+    padding-block: var(--space-5);
+  }
+  .site-header__logo { flex: none; }
+  .site-header__logo img { width: var(--logo-header); height: auto; }
+  .site-header__nav { display: flex; align-items: center; gap: var(--space-6); }
+  .site-header__nav ul { display: flex; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
+  .site-header__nav ul a { color: var(--color-text); font-size: var(--text-small); font-weight: 500; }
+  .site-header__nav ul a:hover { color: var(--color-accent); }
+
+  @media (max-width: 860px) {
+    .site-header__logo img { width: var(--logo-header-mobile); }
+    .site-header__nav ul { display: none; }
+  }
+</style>

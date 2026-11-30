@@ -1,0 +1,23 @@
+---
+// Every section: eyebrow → serif title → content (brand/README.md §5).
+interface Props {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  variant?: 'default' | 'alt' | 'dark';
+  wide?: boolean;
+}
+const { id, eyebrow, title, variant = 'default', wide = false } = Astro.props;
+const headingId = id ? `${id}-title` : undefined;
+---
+<section
+  id={id}
+  aria-labelledby={headingId}
+  class:list={['section', { 'section--alt': variant === 'alt', 'section--dark': variant === 'dark' }]}
+>
+  <div class="container">
+    <p class="eyebrow">{eyebrow}</p>
+    <h2 id={headingId} class:list={['h1', 'section__title', { 'section__title--wide': wide }]}>{title}</h2>
+    <slot />
+  </div>
+</section>

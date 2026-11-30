@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Playback — design tokens
+   Mirrors brand/tokens.css + brand/README.md (the source of truth).
+   This is the ONLY file in src/ that may contain raw colour values.
+   Everything else uses the semantic variables (--color-*, --font-*, …).
+   ========================================================================== */
+
+:root {
+  /* ---- Core brand colours (logo package, web purple = Purple 600) ---- */
+  --pb-purple:        #6B4EE6; /* the only purple on the website */
+  --pb-dark-purple:   #201430;
+  --pb-beige:         #FFF7F0;
+
+  /* ---- Extended palette (2026 deck) ---- */
+  --pb-ink:           #1B1A17;
+  --pb-paper:         #F3EFE6;
+  --pb-sand:          #EAE4D6;
+  --pb-stone:         #CFC7B6;
+  --pb-muted:         #6B665C;
+  --pb-purple-700:    #5B3FD6; /* hover/pressed; small purple text on sand */
+  --pb-lavender:      #B6A6F5; /* purple text/accents on dark */
+  --pb-lavender-100:  #E9E3FD;
+  --pb-white:         #FFFFFF; /* text on purple buttons only (README §5: "Primary = purple fill, white text") */
+
+  /* ---- Functional: financial status only ---- */
+  --pb-positive:      #1F7A4D;
+  --pb-negative:      #B3261E;
+  --pb-warning:       #A15C00;
+
+  /* ---- Semantic aliases (use these in components) ---- */
+  --color-bg:              var(--pb-paper);
+  --color-bg-alt:          var(--pb-sand);
+  --color-surface:         var(--pb-beige);
+  --color-surface-inverse: var(--pb-ink);
+  --color-bg-brand-dark:   var(--pb-dark-purple);
+  --color-text:            var(--pb-ink);
+  --color-text-muted:      var(--pb-muted);
+  --color-text-inverse:    var(--pb-paper);
+  --color-text-on-brand:   var(--pb-beige);
+  --color-accent:          var(--pb-purple);
+  --color-accent-hover:    var(--pb-purple-700);
+  --color-accent-on-alt:   var(--pb-purple-700); /* small purple text on sand (4.29:1 fails AA with Purple 600) */
+  --color-accent-on-dark:  var(--pb-lavender);
+  --color-accent-tint:     var(--pb-lavender-100);
+  --color-on-accent:       var(--pb-white);
+  --color-border:          var(--pb-stone);
+  --color-border-strong:   var(--pb-ink);
+  --color-focus:           var(--pb-purple);
+  --color-focus-on-dark:   var(--pb-lavender);
+
+  /* ---- Typography ---- */
+  --font-display: "Instrument Serif", "Times New Roman", Georgia, serif;
+  --font-sans:    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --text-display: clamp(3.25rem, 2.2rem + 4.5vw, 6rem);        /* 52 → 96 */
+  --text-h1:      clamp(2.5rem, 1.9rem + 2.6vw, 4rem);         /* 40 → 64 */
+  --text-h2:      clamp(2rem, 1.6rem + 1.7vw, 3rem);           /* 32 → 48 */
+  --text-h3:      clamp(1.5rem, 1.3rem + 0.8vw, 2rem);         /* 24 → 32 */
+  --text-h4:      1.25rem;                                      /* 20 */
+  --text-lead:    clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem); /* 18 → 21 */
+  --text-body:    1.0625rem;                                    /* 17 */
+  --text-button:  0.9375rem;                                    /* 15 */
+  --text-small:   0.875rem;                                     /* 14 */
+  --text-eyebrow: 0.75rem;                                      /* 12 */
+  --text-stat:    clamp(3.5rem, 2.5rem + 4.5vw, 7rem);          /* 56 → 112 */
+
+  --leading-tight: 1.05;
+  --leading-snug:  1.25;
+  --leading-body:  1.6;
+  --tracking-display: -0.01em;
+  --tracking-eyebrow: 0.14em;
+  --measure: 68ch;
+
+  /* ---- Spacing (4 px base) ---- */
+  --space-1: 0.25rem;  --space-2: 0.5rem;  --space-3: 0.75rem;  --space-4: 1rem;
+  --space-5: 1.5rem;   --space-6: 2rem;    --space-7: 3rem;     --space-8: 4rem;
+  --space-9: 6rem;     --space-10: 8rem;
+  --section-y: clamp(4rem, 3rem + 5vw, 8rem);
+
+  /* ---- Layout ---- */
+  --container: 1200px;
+  --container-narrow: 760px;
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --logo-header: 132px;        /* 120–140 desktop */
+  --logo-header-mobile: 104px;
+
+  /* ---- Shape ---- */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px; /* large panels/images only */
+  --rule:        1px solid var(--color-border);
+  --rule-strong: 2px solid var(--color-border-strong);
+
+  /* ---- Elevation (almost none) ---- */
+  --shadow-sm: 0 1px 2px rgba(27, 26, 23, 0.06);
+  --shadow-md: 0 8px 24px -12px rgba(27, 26, 23, 0.18);
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration: 250ms;
+}

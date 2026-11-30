@@ -1,0 +1,29 @@
+---
+interface Props {
+  them: string;
+  rows: { label: string; them: string; us: string }[];
+}
+const { them, rows } = Astro.props;
+---
+<div class="cmp-wrap">
+  <table class="cmp">
+    <thead>
+      <tr><td></td><th scope="col">{them}</th><th scope="col" class="cmp__us">Playback</th></tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr><th scope="row">{r.label}</th><td class="muted">{r.them}</td><td class="cmp__us">{r.us}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .cmp-wrap { overflow-x: auto; }
+  .cmp { min-width: 36rem; }
+  .cmp th, .cmp td { text-align: left; padding: var(--space-4); border-bottom: var(--rule); font-size: var(--text-small); vertical-align: top; }
+  .cmp th { font-weight: 600; }
+  .cmp tbody th { width: 18%; }
+  .cmp__us { background: var(--color-bg-alt); font-weight: 600; width: 41%; }
+  thead .cmp__us { color: var(--color-accent-on-alt); }
+</style>

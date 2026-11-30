@@ -1,0 +1,40 @@
+---
+// Horizontal timeline for use on a dark band. `current` marks the highlighted step.
+interface Props {
+  steps: { when: string; text: string; current?: boolean }[];
+}
+const { steps } = Astro.props;
+---
+<ol class="timeline">
+  {steps.map((s) => (
+    <li class:list={{ 'is-current': s.current }} aria-current={s.current ? 'step' : undefined}>
+      <h3 class="timeline__when">{s.when}</h3>
+      <p>{s.text}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .timeline {
+    position: relative; list-style: none; margin: 0; padding: var(--space-6) 0 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5);
+  }
+  .timeline::before {
+    content: ""; position: absolute; left: 0; right: 0; top: calc(var(--space-6) + 9px);
+    height: 1px; background: var(--color-border);
+  }
+  li::before {
+    content: ""; display: block; position: relative; width: 18px; height: 18px; border-radius: 50%;
+    border: 1.5px solid var(--color-accent-on-dark); background: var(--color-surface-inverse);
+    margin-bottom: var(--space-4);
+  }
+  li.is-current::before { background: var(--color-accent-on-dark); }
+  .timeline__when { font-family: var(--font-display); font-weight: 400; font-size: var(--text-h3); line-height: var(--leading-snug); }
+  .is-current .timeline__when { color: var(--color-accent-on-dark); }
+  p { font-size: var(--text-small); margin-top: var(--space-2); }
+
+  @media (max-width: 860px) {
+    .timeline { grid-template-columns: 1fr 1fr; row-gap: var(--space-7); }
+    .timeline::before { display: none; }
+  }
+</style>

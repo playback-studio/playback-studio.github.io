@@ -1,0 +1,12 @@
+---
+// The "play" triangle from the P mark, used as an arrow/bullet motif only.
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<svg class:list={['play-arrow', className]} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path fill="currentColor" d="M5 3.5v17L21 12z" />
+</svg>
+
+<style>
+  .play-arrow { width: 28px; height: 28px; color: var(--color-accent); flex: none; }
+</style>
