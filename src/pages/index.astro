@@ -4,7 +4,7 @@ import Section from '../components/Section.astro';
 import Button from '../components/Button.astro';
 import NumberedColumn from '../components/NumberedColumn.astro';
 import ReasonGrid from '../components/ReasonGrid.astro';
-import LogoGrid from '../components/LogoGrid.astro';
+import LogoStrip from '../components/LogoStrip.astro';
 import MoneyTable, { type MoneyRow } from '../components/MoneyTable.astro';
 import { DEMO_HREF, LOGIN_HREF } from '../site';
 import { LOGO_GRID } from '../data/sources';
@@ -52,10 +52,9 @@ const features = [
     </figure>
   </div>
 
-  <!-- Logo grid -->
-  <section class="container sources" aria-labelledby="sources-title">
-    <h2 id="sources-title" class="h4 sources__title">Connected to the sources you already use</h2>
-    <LogoGrid sources={LOGO_GRID} />
+  <!-- Source logos -->
+  <section class="container sources" aria-label="Royalty sources">
+    <LogoStrip sources={LOGO_GRID} />
   </section>
 
   <Section id="why-playback" eyebrow="Why Playback" title="Built for the realities of music royalties" variant="alt" wide>
@@ -94,7 +93,6 @@ const features = [
   .statement__note { margin-top: var(--space-3); }
 
   .sources { padding-bottom: var(--section-y); }
-  .sources__title { margin-bottom: var(--space-5); color: var(--color-text-muted); font-weight: 500; }
 
   .more { margin-top: var(--space-7); font-weight: 600; }
 

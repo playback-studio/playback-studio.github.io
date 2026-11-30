@@ -3,27 +3,17 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import NumberedColumn from '../components/NumberedColumn.astro';
+import LogoLedger from '../components/LogoLedger.astro';
 import { SOURCE_GROUPS } from '../data/sources';
 ---
-<Base title="Integrations" description="The distributors, PROs, neighbouring-rights societies, DSPs and direct-sales channels Playback collects royalty statements from." cta="Don't see your source? Let's talk">
+<Base title="Integrations" description="The distributors, collecting societies and direct-sales channels Playback collects royalty statements from." cta="Don't see your source? Let's talk">
   <PageHero eyebrow="Integrations & royalty sources" title="Every source, one statement">
     Playback reads royalty statements from distributors, collecting societies, DSPs and your own sales
     channels, each in its own format and period.
   </PageHero>
 
   <div class="container groups">
-    {SOURCE_GROUPS.map((g) => (
-      <section id={g.id} class="split" aria-labelledby={`${g.id}-title`}>
-        <div class="split__head">
-          <h2 id={`${g.id}-title`} class="h2">{g.title}</h2>
-          <p class="muted">{g.text}</p>
-        </div>
-        <ul class="sources">
-          {g.sources.map((s) => <li>{s.name}{!s.confirmed && <span class="visually-hidden"> (to be confirmed)</span>}</li>)}
-        </ul>
-      </section>
-    ))}
-    <p class="small muted"><mark class="tbc">Source list TBC: only ADA is confirmed.</mark></p>
+    <LogoLedger groups={SOURCE_GROUPS} showText />
   </div>
 
   <Section id="new-source" eyebrow="Adding a source" title="Not on the list? We can add it" variant="alt">
@@ -37,14 +27,4 @@ import { SOURCE_GROUPS } from '../data/sources';
 
 <style>
   .groups { padding-bottom: var(--section-y); }
-  .groups > p { margin-top: var(--space-5); }
-  .sources {
-    list-style: none; margin: 0; padding: 0; align-content: start;
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-    border-top: var(--rule); border-left: var(--rule);
-  }
-  .sources li {
-    padding: var(--space-5) var(--space-4); border-right: var(--rule); border-bottom: var(--rule);
-    font-weight: 600; color: var(--color-text-muted);
-  }
 </style>

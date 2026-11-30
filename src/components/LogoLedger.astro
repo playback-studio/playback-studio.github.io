@@ -1,0 +1,60 @@
+---
+// Source logos grouped by income type and laid out like a statement — a label column on the left,
+// logos on a hairline row to the right. Says what Playback ingests, not just who it works with.
+// `showText` adds each group's description under its label (used on /integrations/).
+import type { SourceGroup } from '../data/sources';
+interface Props { groups: SourceGroup[]; showText?: boolean }
+const { groups, showText = false } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<dl class:list={['ledger', { 'ledger--text': showText }]}>
+  {groups.map((g) => (
+    <div class="ledger__row" id={g.id}>
+      <dt>
+        <span class="ledger__head">
+          <span class="eyebrow">{g.title}</span>
+          <span class="ledger__count num">{pad(g.sources.length)}</span>
+        </span>
+        {showText && <span class="ledger__text small muted">{g.text}</span>}
+      </dt>
+      <dd>
+        <ul>
+          {g.sources.map((s) => (
+            <li><img src={s.logo} alt={s.name} width="360" height="360" loading="lazy" decoding="async" /></li>
+          ))}
+        </ul>
+      </dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .ledger { margin: 0; border-top: var(--rule-strong); }
+  .ledger__row {
+    display: grid; grid-template-columns: 14rem 1fr; gap: var(--space-6); align-items: center;
+    border-bottom: var(--rule); scroll-margin-top: var(--space-9);
+  }
+  .ledger--text .ledger__row { grid-template-columns: 15rem 1fr; padding-block: var(--space-5); }
+  .ledger.ledger--text li { width: 8.5rem; }
+  .ledger__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+  .ledger__text { display: block; margin-top: var(--space-2); max-width: 32ch; }
+  .ledger__count { color: var(--color-text-muted); font-size: var(--text-small); }
+  .ledger dd { margin: 0; min-width: 0; }
+  .ledger ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+  .ledger li {
+    display: grid; place-items: center; width: 9rem; height: 7rem; overflow: hidden;
+  }
+  .ledger img {
+    width: 8rem; height: 8rem; max-width: none;
+    filter: brightness(0); opacity: 0.62;
+    transition: opacity var(--duration-fast) var(--ease);
+  }
+  .ledger li:hover img { opacity: 1; }
+
+  @media (max-width: 760px) {
+    .ledger__row, .ledger--text .ledger__row { grid-template-columns: 1fr; gap: 0; padding-top: var(--space-4); padding-bottom: 0; }
+    .ledger__head { justify-content: flex-start; }
+    .ledger li { width: 7rem; height: 5.5rem; }
+    .ledger img { width: 6.5rem; height: 6.5rem; }
+  }
+</style>
