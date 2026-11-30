@@ -76,6 +76,13 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   font-size: var(--text-h3); line-height: var(--leading-snug); color: var(--color-accent);
 }
 
+/* ---- Mockup placeholder: content still to be confirmed (remove before launch) ---- */
+.tbc {
+  background: var(--color-accent-tint); color: var(--color-text);
+  padding: 0 var(--space-1); border-radius: var(--radius-sm);
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+
 /* ---- Buttons ---- */
 .btn {
   display: inline-flex; align-items: center; gap: var(--space-2);
@@ -116,3 +123,14 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ---- Shared page patterns ---- */
+.cols { display: grid; gap: var(--space-6); }
+.cols--3 { grid-template-columns: repeat(3, 1fr); }
+.cols--4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 860px) { .cols--3, .cols--4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .cols--3, .cols--4 { grid-template-columns: 1fr; } }
+
+.proof { margin: var(--space-8) 0 0; max-width: 32ch; }
+.proof__by { margin-top: var(--space-3); font-size: var(--text-small); font-weight: 600; color: var(--color-accent); }
+.section--alt .proof__by { color: var(--color-accent-on-alt); }

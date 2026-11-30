@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { DEMO_HREF } from '../site';
+
+// MOCKUP: plan names, prices and limits are placeholders until confirmed.
+const plans = [
+  {
+    name: 'Artist',
+    for: 'Independent artists who release their own music',
+    includes: ['Every income source on one statement', 'Splits for producers, co-writers and featured artists', 'Recoupment of your costs', 'Statements for every rights holder'],
+  },
+  {
+    name: 'Label',
+    for: 'Labels managing a roster and catalogue',
+    includes: ['Everything in Artist', 'Many artists and releases', 'Contract-level splits and recoupment', 'Hands-on onboarding from our Nordic team'],
+    featured: true,
+  },
+  {
+    name: 'Partner',
+    for: 'Distributors and label services',
+    includes: ['Royalty management for your artists and labels', 'One payment to one known partner', 'Statements for every rights holder', 'Partnership onboarding'],
+  },
+];
+
+const faq = [
+  { q: 'Which income sources can Playback handle?', a: 'Distributors, PROs, neighbouring rights, licensees, physical, merch, sync and direct sales, each in its own format and period.' },
+  { q: 'How long does it take to get started?', a: 'Most customers are live in weeks: we scope your catalogue, connect your sources, set up splits and send the first statements.' },
+  { q: 'Who sees the statements?', a: 'Every rights holder gets their own statement showing their share and where it came from.' },
+  { q: 'Do you take a share of royalties?', a: null },
+  { q: 'Is there a minimum contract period?', a: null },
+];
+---
+<Base title="Pricing" description="Playback pricing for artists, labels and distributors.">
+  <PageHero eyebrow="Pricing" title="Clear pricing for clear statements.">
+    Choose the plan that fits how you release music. <mark class="tbc">Pricing model TBC</mark>
+  </PageHero>
+
+  <Section id="plans" eyebrow="Plans" title="Choose your plan" wide>
+    <div class="plans">
+      {plans.map((p) => (
+        <div class:list={['plan', { 'plan--featured': p.featured }]}>
+          <h3 class="h3">{p.name}</h3>
+          <p class="muted small plan__for">{p.for}</p>
+          <p class="plan__price"><mark class="tbc num">— DKK</mark> <span class="muted small">per month</span></p>
+          <ul>{p.includes.map((i) => <li>{i}</li>)}</ul>
+          <Button href={DEMO_HREF} variant={p.featured ? 'primary' : 'secondary'}>Book a demo</Button>
+        </div>
+      ))}
+    </div>
+    <p class="muted small plans__note"><mark class="tbc">Plan names, prices and contents TBC</mark></p>
+  </Section>
+
+  <Section id="faq" eyebrow="Questions" title="Good to know" variant="alt">
+    <div class="faq">
+      {faq.map((f) => (
+        <details>
+          <summary class="h4">{f.q}</summary>
+          <p class="muted measure">{f.a ?? <mark class="tbc">Answer TBC</mark>}</p>
+        </details>
+      ))}
+    </div>
+  </Section>
+
+  <CtaBand title="Not sure which plan fits?" lead="Book a demo and we will walk you through it with your own catalogue." />
+</Base>
+
+<style>
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+  .plan { display: flex; flex-direction: column; gap: var(--space-4); border-top: var(--rule-strong); padding-top: var(--space-5); }
+  .plan--featured { background: var(--color-bg-alt); border-radius: 0 0 var(--radius-md) var(--radius-md); padding: var(--space-5) var(--space-5) var(--space-6); border-top-color: var(--color-accent); }
+  .plan__price { font-family: var(--font-display); font-size: var(--text-h2); line-height: 1; }
+  .plan ul { margin: 0; padding: 0; list-style: none; flex: 1; }
+  .plan li { padding: var(--space-2) 0; border-bottom: var(--rule); font-size: var(--text-small); }
+  .plan :global(.btn) { align-self: flex-start; }
+
+  .plans__note { margin-top: var(--space-6); }
+  .faq { max-width: 52rem; border-top: var(--rule-strong); }
+  details { border-bottom: var(--rule); padding-block: var(--space-4); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: var(--space-4); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-weight: 400; color: var(--color-accent-on-alt); }
+  details[open] summary::after { content: "−"; }
+  details p { margin-top: var(--space-3); }
+
+  @media (max-width: 860px) { .plans { grid-template-columns: 1fr; } }
+</style>

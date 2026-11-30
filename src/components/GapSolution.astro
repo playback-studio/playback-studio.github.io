@@ -1,0 +1,43 @@
+---
+// Gap → solution: a light panel joined to an ink card by the purple play arrow.
+import PlayArrow from './PlayArrow.astro';
+
+interface Props {
+  gapTitle: string;
+  gapText: string;
+  solutionTitle: string;
+  steps: string[];
+}
+const { gapTitle, gapText, solutionTitle, steps } = Astro.props;
+---
+<div class="gap">
+  <div class="stack">
+    <p class="eyebrow gap__label">The gap</p>
+    <h3 class="h3">{gapTitle}</h3>
+    <p class="muted">{gapText}</p>
+  </div>
+  <PlayArrow class="gap__arrow" />
+  <div class="ink-card">
+    <p class="eyebrow ink-card__label">The solution</p>
+    <h3 class="h3">{solutionTitle}</h3>
+    <ol>{steps.map((s) => <li>{s}</li>)}</ol>
+  </div>
+</div>
+
+<style>
+  .gap { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-5); align-items: center; }
+  .eyebrow.gap__label { color: var(--color-text-muted); }
+  .ink-card {
+    background: var(--color-surface-inverse); color: var(--color-text-inverse);
+    padding: var(--space-6); border-radius: var(--radius-md);
+  }
+  .eyebrow.ink-card__label { color: var(--color-accent-on-dark); }
+  .ink-card .h3 { margin-top: var(--space-3); }
+  .ink-card ol { margin: var(--space-4) 0 0; padding-left: 1.2em; }
+  .ink-card li { padding: var(--space-2) 0; }
+  .ink-card li::marker { color: var(--color-accent-on-dark); font-weight: 600; }
+  @media (max-width: 860px) {
+    .gap { grid-template-columns: 1fr; }
+    :global(.gap__arrow) { transform: rotate(90deg); }
+  }
+</style>

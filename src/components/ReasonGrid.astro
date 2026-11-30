@@ -1,0 +1,23 @@
+---
+// Six-reason grid: 3×2, hairline top rule per cell, serif title, muted body.
+interface Props {
+  items: { title: string; text: string }[];
+}
+const { items } = Astro.props;
+---
+<div class="reasons">
+  {items.map((i) => (
+    <div class="reason">
+      <h3 class="h3">{i.title}</h3>
+      <p class="muted">{i.text}</p>
+    </div>
+  ))}
+</div>
+
+<style>
+  .reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-7) var(--space-6); }
+  .reason { border-top: var(--rule); padding-top: var(--space-5); }
+  .reason p { margin-top: var(--space-3); font-size: var(--text-small); }
+  @media (max-width: 860px) { .reasons { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .reasons { grid-template-columns: 1fr; } }
+</style>

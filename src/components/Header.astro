@@ -3,10 +3,12 @@ import Button from './Button.astro';
 import { DEMO_HREF } from '../site';
 
 const links = [
-  { href: '/#how-it-works', label: 'How it works' },
-  { href: '/#why-playback', label: 'Why Playback' },
-  { href: '/#distributors', label: 'For distributors' },
+  { href: '/artists/', label: 'For artists' },
+  { href: '/labels/', label: 'For labels' },
+  { href: '/distributors/', label: 'For distributors' },
+  { href: '/pricing/', label: 'Pricing' },
 ];
+const here = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 <header class="site-header container">
   <a class="site-header__logo" href="/" aria-label="Playback, home">
@@ -14,7 +16,7 @@ const links = [
   </a>
   <nav class="site-header__nav" aria-label="Main">
     <ul>
-      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      {links.map((l) => <li><a href={l.href} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a></li>)}
     </ul>
     <Button href={DEMO_HREF}>Book a demo</Button>
   </nav>
@@ -30,10 +32,16 @@ const links = [
   .site-header__nav { display: flex; align-items: center; gap: var(--space-6); }
   .site-header__nav ul { display: flex; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
   .site-header__nav ul a { color: var(--color-text); font-size: var(--text-small); font-weight: 500; }
-  .site-header__nav ul a:hover { color: var(--color-accent); }
+  .site-header__nav ul a:hover, .site-header__nav ul a[aria-current='page'] { color: var(--color-accent); }
 
   @media (max-width: 860px) {
+    .site-header { flex-wrap: wrap; row-gap: var(--space-4); }
     .site-header__logo img { width: var(--logo-header-mobile); }
-    .site-header__nav ul { display: none; }
+    .site-header__nav { display: contents; }
+    .site-header__nav ul {
+      order: 3; width: 100%; gap: var(--space-5);
+      overflow-x: auto; white-space: nowrap;
+      border-top: var(--rule); padding-top: var(--space-3);
+    }
   }
 </style>

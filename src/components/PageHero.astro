@@ -1,0 +1,29 @@
+---
+// Top of every inner page: eyebrow, display headline, lead, buttons, optional visual on the right.
+interface Props {
+  eyebrow: string;
+  title: string;
+}
+const { eyebrow, title } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+<div class:list={['container', 'page-hero', { 'page-hero--split': hasAside }]}>
+  <div>
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 class="display page-hero__title">{title}</h1>
+    <p class="lead muted"><slot /></p>
+    {Astro.slots.has('actions') && <div class="btn-row page-hero__actions"><slot name="actions" /></div>}
+  </div>
+  {hasAside && <div><slot name="aside" /></div>}
+</div>
+
+<style>
+  .page-hero { padding-block: var(--space-9) var(--section-y); }
+  .page-hero--split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: var(--space-8); align-items: center; }
+  .page-hero__title { margin: var(--space-4) 0 var(--space-5); max-width: 14ch; }
+  .page-hero__actions { margin-top: var(--space-6); }
+  @media (max-width: 860px) {
+    .page-hero { padding-top: var(--space-7); }
+    .page-hero--split { grid-template-columns: 1fr; gap: var(--space-7); }
+  }
+</style>

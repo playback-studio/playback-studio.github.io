@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import NumberedColumn from '../components/NumberedColumn.astro';
+import GapSolution from '../components/GapSolution.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Timeline from '../components/Timeline.astro';
+import { CONTACT_EMAIL } from '../site';
+
+const PARTNER_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Distribution partnership')}`;
+
+const timeline = [
+  { when: 'Week 1', text: 'Scope the partnership: which artists, labels and income sources' },
+  { when: 'Week 2', text: 'Connect your statements to Playback', current: true },
+  { when: 'Weeks 3–4', text: 'Onboard the first artists and their rights holders with our Nordic team' },
+  { when: 'Month 2', text: 'First statements and payouts to every rights holder' },
+];
+---
+<Base title="For distributors" description="Add royalty management to your distribution deals. You pay one known partner; Playback pays every rights holder.">
+  <PageHero eyebrow="For distributors and label services" title="Royalty management is moving into distribution.">
+    Artists want to keep their masters and still sign a distribution deal. Partner with Playback and you pay
+    one known partner, while we pay every producer, co-writer, featured artist and band member.
+    <Fragment slot="actions">
+      <Button href={PARTNER_HREF}>Talk to us about a partnership</Button>
+      <Button href="/#how-the-money-moves" variant="secondary">See how the money moves</Button>
+    </Fragment>
+  </PageHero>
+
+  <Section id="gap" eyebrow="The gap and the solution" title="One known partner. Every rights holder paid." variant="alt" wide>
+    <GapSolution
+      gapTitle="An artist wants to keep their masters and sign a distribution deal…"
+      gapText="…but has no one to handle the accounting for producers, co-writers, featured artists and band members."
+      solutionTitle="Distribution + Playback royalty management"
+      steps={['The artist keeps their masters', 'The distributor pays one known partner', 'Playback pays everyone involved, with clear statements']}
+    />
+  </Section>
+
+  <Section id="case" eyebrow="The case in one page" title="What a partnership gives you">
+    <div class="cols cols--4">
+      <NumberedColumn index="01" title="Win more signings">A royalty service in the deal is a signing advantage over distributors without one.</NumberedColumn>
+      <NumberedColumn index="02" title="Less admin">You pay one partner, not every rights holder. We handle the splits, statements and questions.</NumberedColumn>
+      <NumberedColumn index="03" title="Every revenue stream">Not just your own payouts: PROs, neighbouring rights, licensees and direct sales on the same statement.</NumberedColumn>
+      <NumberedColumn index="04" title="Already live">Playback already runs royalty management with ADA Denmark.</NumberedColumn>
+    </div>
+    <p class="note measure muted small">Partnership terms and revenue share: <mark class="tbc">TBC</mark></p>
+  </Section>
+
+  <CtaBand title="Live in weeks, not months" lead="Tell us about your roster and we will scope a partnership with you." action="Talk to us about a partnership">
+    <Timeline steps={timeline} />
+  </CtaBand>
+</Base>
+
+<style>
+  .note { margin-top: var(--space-7); }
+</style>

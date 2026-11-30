@@ -5,9 +5,10 @@ import Button from '../components/Button.astro';
 import NumberedColumn from '../components/NumberedColumn.astro';
 import MoneyTable, { type MoneyRow } from '../components/MoneyTable.astro';
 import ComparisonTable from '../components/ComparisonTable.astro';
-import PlayArrow from '../components/PlayArrow.astro';
+import GapSolution from '../components/GapSolution.astro';
+import CtaBand from '../components/CtaBand.astro';
 import Timeline from '../components/Timeline.astro';
-import { CONTACT_EMAIL, DEMO_HREF } from '../site';
+import { DEMO_HREF } from '../site';
 
 const statementRows: MoneyRow[] = [
   { amount: 4500, name: 'Artist', role: 'Master owner', share: '75 % of net', highlight: true },
@@ -99,39 +100,22 @@ const timeline = [
 
   <!-- Gap → solution -->
   <Section id="distributors" eyebrow="For distributors" title="One known partner. Every rights holder paid." variant="alt" wide>
-    <div class="gap">
-      <div class="stack">
-        <p class="eyebrow gap__label">The gap</p>
-        <h3 class="h3">An artist wants to keep their masters and sign a distribution deal…</h3>
-        <p class="muted">…but has no one to handle the accounting for producers, co-writers, featured artists and band members.</p>
-      </div>
-      <PlayArrow class="gap__arrow" />
-      <div class="ink-card">
-        <p class="eyebrow">The solution</p>
-        <h3 class="h3">Distribution + Playback royalty management</h3>
-        <ol>
-          <li>The artist keeps their masters</li>
-          <li>The distributor pays one known partner</li>
-          <li>Playback pays everyone involved, with clear statements</li>
-        </ol>
-      </div>
-    </div>
+    <GapSolution
+      gapTitle="An artist wants to keep their masters and sign a distribution deal…"
+      gapText="…but has no one to handle the accounting for producers, co-writers, featured artists and band members."
+      solutionTitle="Distribution + Playback royalty management"
+      steps={['The artist keeps their masters', 'The distributor pays one known partner', 'Playback pays everyone involved, with clear statements']}
+    />
     <p class="gap__proof measure">
       Already live with <strong class="em">ADA Denmark</strong>: a signing advantage for the distributor and less admin for everyone.
+      <a href="/distributors/">Partner with Playback</a>
     </p>
   </Section>
 
   <!-- Getting started: dark band -->
-  <Section id="getting-started" eyebrow="Getting started" title="Live in weeks, not months" variant="dark">
+  <CtaBand id="getting-started" title="Live in weeks, not months" lead="We set it up with you, then the statements run themselves. Sit back and relax. Seriously.">
     <Timeline steps={timeline} />
-    <div class="cta">
-      <p class="lead">We set it up with you, then the statements run themselves. Sit back and relax. Seriously.</p>
-      <div class="btn-row">
-        <Button href={DEMO_HREF}>Book a demo</Button>
-        <Button href={`mailto:${CONTACT_EMAIL}`} variant="secondary">{CONTACT_EMAIL}</Button>
-      </div>
-    </div>
-  </Section>
+  </CtaBand>
 </Base>
 
 <style>
@@ -150,36 +134,15 @@ const timeline = [
   .statement__caption { font-weight: 600; margin-bottom: var(--space-5); }
   .statement__note { margin-top: var(--space-3); }
 
-  .cols { display: grid; gap: var(--space-6); }
-  .cols--4 { grid-template-columns: repeat(4, 1fr); }
 
   .flow { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: var(--space-8); }
 
-  .proof { margin: var(--space-8) 0 0; max-width: 32ch; }
-  .proof__by { margin-top: var(--space-3); font-size: var(--text-small); font-weight: 600; color: var(--color-accent); }
 
-  .gap { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-5); align-items: center; }
-  .gap__label { color: var(--color-text-muted) !important; }
-  .ink-card {
-    background: var(--color-surface-inverse); color: var(--color-text-inverse);
-    padding: var(--space-6); border-radius: var(--radius-md);
-  }
-  .ink-card .eyebrow { color: var(--color-accent-on-dark); }
-  .ink-card .h3 { margin-top: var(--space-3); }
-  .ink-card ol { margin: var(--space-4) 0 0; padding-left: 1.2em; }
-  .ink-card li { padding: var(--space-2) 0; }
-  .ink-card li::marker { color: var(--color-accent-on-dark); font-weight: 600; }
   .gap__proof { margin-top: var(--space-7); }
 
-  .cta { margin-top: var(--space-8); display: grid; gap: var(--space-5); }
 
   @media (max-width: 860px) {
-    .hero, .flow, .gap { grid-template-columns: 1fr; }
+    .hero, .flow { grid-template-columns: 1fr; }
     .hero { padding-top: var(--space-7); gap: var(--space-7); }
-    .cols--4 { grid-template-columns: 1fr 1fr; }
-    :global(.gap__arrow) { transform: rotate(90deg); }
-  }
-  @media (max-width: 520px) {
-    .cols--4 { grid-template-columns: 1fr; }
   }
 </style>
