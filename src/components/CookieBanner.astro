@@ -1,0 +1,88 @@
+---
+// Cookie consent: Accept all / Reject all / Customize, with Necessary (always on), Analytics, Marketing.
+// The choice is kept in localStorage under `pb-consent` and announced as a `pb:consent` event,
+// so analytics/marketing scripts can wait for consent before loading.
+---
+<div class="cookie" data-cookie hidden role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text">
+  <div class="cookie__body">
+    <p id="cookie-title" class="h4">We value your privacy</p>
+    <p id="cookie-text" class="small muted">
+      We use necessary cookies to make this site work. With your consent we also use analytics and marketing cookies.
+      See our <a href="/legal/cookie-policy/">Cookie Policy</a>.
+    </p>
+
+    <form class="cookie__prefs" data-cookie-prefs hidden>
+      <fieldset>
+        <legend class="visually-hidden">Cookie categories</legend>
+        <label><input type="checkbox" checked disabled /> <span><b>Necessary</b> <span class="muted">Always on. Needed for the site to work.</span></span></label>
+        <label><input type="checkbox" name="analytics" /> <span><b>Analytics</b> <span class="muted">Helps us understand how the site is used.</span></span></label>
+        <label><input type="checkbox" name="marketing" /> <span><b>Marketing</b> <span class="muted">Used to measure and personalise campaigns.</span></span></label>
+      </fieldset>
+    </form>
+  </div>
+  <div class="btn-row cookie__actions">
+    <button type="button" class="btn btn--primary" data-cookie-accept>Accept all</button>
+    <button type="button" class="btn btn--secondary" data-cookie-reject>Reject all</button>
+    <button type="button" class="btn btn--secondary" data-cookie-customize aria-expanded="false">Customize</button>
+  </div>
+</div>
+
+<script>
+  type Consent = { necessary: true; analytics: boolean; marketing: boolean; at: string };
+  const KEY = 'pb-consent';
+  const banner = document.querySelector<HTMLElement>('[data-cookie]')!;
+  const prefs = banner.querySelector<HTMLFormElement>('[data-cookie-prefs]')!;
+  const customize = banner.querySelector<HTMLButtonElement>('[data-cookie-customize]')!;
+
+  const read = (): Consent | null => {
+    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; }
+  };
+  const save = (analytics: boolean, marketing: boolean) => {
+    const c: Consent = { necessary: true, analytics, marketing, at: new Date().toISOString() };
+    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {}
+    document.dispatchEvent(new CustomEvent('pb:consent', { detail: c }));
+    banner.hidden = true;
+  };
+  const setPrefsOpen = (open: boolean) => {
+    prefs.hidden = !open;
+    customize.setAttribute('aria-expanded', String(open));
+    customize.textContent = open ? 'Save choices' : 'Customize';
+  };
+  const open = () => {
+    const c = read();
+    (prefs.elements.namedItem('analytics') as HTMLInputElement).checked = !!c?.analytics;
+    (prefs.elements.namedItem('marketing') as HTMLInputElement).checked = !!c?.marketing;
+    setPrefsOpen(!!c);
+    banner.hidden = false;
+  };
+
+  banner.querySelector('[data-cookie-accept]')!.addEventListener('click', () => save(true, true));
+  banner.querySelector('[data-cookie-reject]')!.addEventListener('click', () => save(false, false));
+  customize.addEventListener('click', () => {
+    if (prefs.hidden) return setPrefsOpen(true);
+    const f = prefs.elements;
+    save((f.namedItem('analytics') as HTMLInputElement).checked, (f.namedItem('marketing') as HTMLInputElement).checked);
+  });
+  document.querySelectorAll('[data-cookie-settings]').forEach((b) => b.addEventListener('click', open));
+
+  if (!read()) banner.hidden = false;
+</script>
+
+<style>
+  .cookie {
+    position: fixed; z-index: 50;
+    left: var(--gutter); right: var(--gutter); bottom: var(--space-4);
+    max-width: 40rem; margin-left: auto;
+    display: grid; gap: var(--space-5);
+    background: var(--color-surface); color: var(--color-text);
+    border: var(--rule); border-radius: var(--radius-md); box-shadow: var(--shadow-md);
+    padding: var(--space-5);
+  }
+  .cookie[hidden] { display: none; }
+  .cookie__body { display: grid; gap: var(--space-2); }
+  fieldset { border: 0; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+  label { display: flex; gap: var(--space-3); align-items: start; font-size: var(--text-small); }
+  label input { margin-top: 0.2em; accent-color: var(--color-accent); }
+  label .muted { display: block; }
+  .cookie__actions .btn { padding: 0.75rem 1rem; }
+</style>

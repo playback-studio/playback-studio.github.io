@@ -6,4 +6,13 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://playback-studio.github.io',
   output: 'static',
+  trailingSlash: 'always',
+  // Old mockup URLs and current live-site URLs → new structure (static meta-refresh pages).
+  redirects: {
+    '/artists': '/solutions/#artists',
+    '/labels': '/solutions/#small-labels',
+    '/distributors': '/solutions/',
+    '/terms-conditions': '/legal/terms/',
+    '/privacy-policy': '/legal/privacy/',
+  },
 });

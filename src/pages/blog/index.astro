@@ -1,0 +1,12 @@
+---
+import BlogShell from '../../components/BlogShell.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/posts';
+import { PAGE_SIZE } from '../../data/blog';
+
+const posts = await getPosts();
+const pages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
+---
+<BlogShell pageTitle="Blog" eyebrow="Blog" title="Royalty insights" lead="Guides, explainers and product news for independent artists, labels and everyone who works with royalties.">
+  <PostList posts={posts.slice(0, PAGE_SIZE)} page={1} pages={pages} />
+</BlogShell>

@@ -1,0 +1,52 @@
+---
+// Newsletter signup. Posts to NEWSLETTER_ACTION once configured; until then it opens a
+// pre-filled email so a signup is never lost. Used on dark bands (footer, blog closing band).
+import { CONTACT_EMAIL, NEWSLETTER_ACTION } from '../site';
+
+interface Props { id: string; compact?: boolean }
+const { id, compact = false } = Astro.props;
+---
+<form
+  class:list={['newsletter', { 'newsletter--compact': compact }]}
+  action={NEWSLETTER_ACTION || undefined}
+  method="post"
+  data-newsletter
+  data-fallback-email={NEWSLETTER_ACTION ? undefined : CONTACT_EMAIL}
+>
+  <label class="visually-hidden" for={`${id}-email`}>Email address</label>
+  <div class="newsletter__row">
+    <input id={`${id}-email`} name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+    <button class="btn btn--primary" type="submit">Subscribe</button>
+  </div>
+  <p class="newsletter__status small" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-newsletter]').forEach((form) => {
+    const fallback = form.dataset.fallbackEmail;
+    if (!fallback) return;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = (form.elements.namedItem('email') as HTMLInputElement).value;
+      const subject = encodeURIComponent('Newsletter signup');
+      const body = encodeURIComponent(`Please add ${email} to the Playback newsletter.`);
+      window.location.href = `mailto:${fallback}?subject=${subject}&body=${body}`;
+      form.querySelector('.newsletter__status')!.textContent = 'Your email app should open with the signup ready to send.';
+    });
+  });
+</script>
+
+<style>
+  .newsletter { display: grid; gap: var(--space-2); max-width: 28rem; }
+  .newsletter__row { display: flex; gap: var(--space-2); }
+  input {
+    flex: 1; min-width: 0;
+    font: 400 var(--text-small)/1 var(--font-sans);
+    padding: 0.875rem 1rem; border-radius: var(--radius-md);
+    background: transparent; color: inherit;
+    border: 1px solid currentColor;
+  }
+  input::placeholder { color: inherit; opacity: 0.6; }
+  .newsletter__status:empty { display: none; }
+  @media (max-width: 420px) { .newsletter__row { flex-direction: column; } }
+</style>

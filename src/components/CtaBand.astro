@@ -1,30 +1,28 @@
 ---
-// Closing dark-purple band that runs straight into the footer, with the primary call to action. Optional default slot for extra content (e.g. a timeline).
-import Section from './Section.astro';
+// Closing dark-purple band: one headline + "Book a demo" (or the newsletter form on the blog).
+// Rendered by Base.astro and runs straight into the footer.
 import Button from './Button.astro';
-import { CONTACT_EMAIL, DEMO_HREF } from '../site';
+import NewsletterForm from './NewsletterForm.astro';
+import { DEMO_HREF } from '../site';
 
 interface Props {
-  id?: string;
-  eyebrow?: string;
   title: string;
-  lead: string;
-  action?: string;
+  newsletter?: boolean;
 }
-const { id = 'get-started', eyebrow = 'Getting started', title, lead, action = 'Book a demo' } = Astro.props;
+const { title, newsletter = false } = Astro.props;
 ---
-<Section id={id} eyebrow={eyebrow} title={title} variant="brand">
-  <slot />
-  <div class="cta">
-    <p class="lead">{lead}</p>
-    <div class="btn-row">
-      <Button href={DEMO_HREF}>{action}</Button>
-      <Button href={`mailto:${CONTACT_EMAIL}`} variant="secondary">{CONTACT_EMAIL}</Button>
-    </div>
+<section class="section section--brand cta-band" aria-labelledby="cta-band-title">
+  <div class="container cta-band__inner">
+    <h2 id="cta-band-title" class="h1 cta-band__title">{title}</h2>
+    {newsletter
+      ? <NewsletterForm id="cta-news" />
+      : <Button href={DEMO_HREF}>Book a demo</Button>}
   </div>
-</Section>
+</section>
 
 <style>
-  .cta { display: grid; gap: var(--space-5); }
-  :global(.timeline) + .cta { margin-top: var(--space-8); }
+  .cta-band { padding-block: var(--section-y) var(--space-8); }
+  .cta-band__inner { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-6); }
+  .cta-band__title { max-width: 18ch; text-wrap: balance; }
+  .cta-band__inner :global(.newsletter) { flex: 0 1 28rem; }
 </style>

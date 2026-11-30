@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import { CONTACT_EMAIL } from '../site';
+
+// Team as listed on the current playback.studio/about page.
+const team = [
+  { name: 'Anja Pil Christoffersen', role: 'CEO & Co-founder' },
+  { name: 'Peter Bille Krogh', role: 'Co-founder' },
+  { name: 'Marianne K. Knudsen', role: 'Board chair & Investor' },
+  { name: 'Daniel Bruhn Jensen', role: 'Head of Technology' },
+  { name: 'Josefine Torpe', role: 'Head of Operations & Marketing' },
+  { name: 'Elmo Gomes', role: 'Head of Development' },
+  { name: 'Arianna Cremonesi', role: 'Data Analytics' },
+  { name: 'Luiz Correa', role: 'Senior Developer' },
+  { name: 'Thiago Bomfim', role: 'Full-Stack Developer' },
+  { name: 'João Cheron', role: 'QA Engineer' },
+];
+---
+<Base title="About" description="Playback ApS is a Copenhagen-based team building royalty management for the modern music business." cta="See what Playback can do for your catalog">
+  <PageHero eyebrow="About Playback" title="Built by people who know the music business">
+    Playback is a Copenhagen-based company building royalty management for independent artists and labels, so
+    everyone who made the music gets paid what they are owed.
+  </PageHero>
+
+  <Section id="story" eyebrow="Why we exist" title="Royalties shouldn’t live in spreadsheets" wide>
+    <div class="story">
+      <p class="lead">
+        Independent music runs on agreements between many people: artists, producers, co-writers, featured
+        artists, labels. But the money that comes back arrives from dozens of sources, in dozens of formats.
+      </p>
+      <p class="muted">
+        Most of it still gets worked out by hand. Errors, late payments and disputes follow, and they damage
+        relationships that took years to build. We started Playback to give every rights holder one clear
+        statement they can trust. <mark class="tbc">Founding story TBC</mark>
+      </p>
+    </div>
+  </Section>
+
+  <Section id="team" eyebrow="The team" title="The people behind Playback" variant="alt" wide>
+    <ul class="team">
+      {team.map((p) => <li><span class="h4">{p.name}</span><span class="muted small">{p.role}</span></li>)}
+    </ul>
+    <p class="small muted team__note"><mark class="tbc">Portraits TBC</mark></p>
+  </Section>
+
+  <Section id="customers" eyebrow="Customer stories" title="Trusted by labels and distributors">
+    <div class="customers">
+      <figure class="proof">
+        <blockquote class="quote">“The Playback platform has delivered exactly the level of transparency and accessibility we were looking for.”</blockquote>
+        <figcaption class="proof__by">Benjamin Fauchald &amp; Laurits Winkel, The Bank Records</figcaption>
+      </figure>
+      <div class="stack">
+        <p class="h3">Live with ADA Denmark</p>
+        <p class="muted">Playback runs royalty management for artists distributed by ADA Denmark: the distributor pays one known partner, and Playback pays every rights holder.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="security" eyebrow="Security & Trust" title="Your catalogue data, handled with care" variant="alt">
+    <p class="muted measure">
+      Royalty data is commercially sensitive. <mark class="tbc">Hosting, data location, access control and GDPR details TBC.</mark>
+      Read our <a href="/legal/privacy/">Privacy Policy</a>.
+    </p>
+  </Section>
+
+  <Section id="careers" eyebrow="Careers" title="Work with us">
+    <p class="muted measure">
+      We don’t have open roles listed right now. If you want to help build the future of royalty management,
+      write to us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+    </p>
+  </Section>
+</Base>
+
+<style>
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+  .team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }
+  .team li { display: grid; gap: var(--space-1); border-top: var(--rule); padding-top: var(--space-4); }
+  .team__note { margin-top: var(--space-6); }
+  .customers { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-8); align-items: start; }
+  .customers .proof { margin: 0; }
+  @media (max-width: 960px) { .team { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 860px) { .story, .customers { grid-template-columns: 1fr; } }
+</style>

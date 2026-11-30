@@ -1,0 +1,21 @@
+---
+import Legal from '../../layouts/Legal.astro';
+---
+<Legal title="Cookie Policy" description="Which cookies the Playback website uses and how to change your choice.">
+  <p>When you first visit the site we ask which cookies you accept. You can change your choice at any time with <button type="button" class="inline-btn" data-cookie-settings>Cookie settings</button>, also in the footer.</p>
+  <h2>Categories</h2>
+  <table>
+    <thead><tr><th scope="col">Category</th><th scope="col">Purpose</th><th scope="col">Consent</th></tr></thead>
+    <tbody>
+      <tr><td>Necessary</td><td>Make the site work and remember your cookie choice.</td><td>Always on</td></tr>
+      <tr><td>Analytics</td><td>Help us understand how the site is used.</td><td>Only with consent</td></tr>
+      <tr><td>Marketing</td><td>Measure and personalise campaigns.</td><td>Only with consent</td></tr>
+    </tbody>
+  </table>
+  <h2>Cookies in use</h2>
+  <p>Your cookie choice is stored in your browser under <code>pb-consent</code>. <mark class="tbc">List of analytics and marketing cookies TBC once tools are chosen.</mark></p>
+</Legal>
+
+<style>
+  .inline-btn { font: inherit; color: var(--color-accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+</style>

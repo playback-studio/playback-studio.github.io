@@ -1,0 +1,100 @@
+---
+// The only page without a closing call-to-action band.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { CONTACT_EMAIL, CONTACT_FORM_ACTION, DEMO_HREF } from '../site';
+---
+<Base title="Contact" description="Get in touch with Playback: book a demo, ask a question or talk about a partnership.">
+  <PageHero eyebrow="Contact" title="Let’s talk">
+    Tell us a little about your catalogue and what you need. We usually reply within one working day.
+    <mark class="tbc">Response time TBC</mark>
+  </PageHero>
+
+  <div class="container contact">
+    <form
+      class="contact__form"
+      action={CONTACT_FORM_ACTION || undefined}
+      method="post"
+      data-contact
+      data-fallback-email={CONTACT_FORM_ACTION ? undefined : CONTACT_EMAIL}
+    >
+      <div class="contact__row">
+        <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required /></div>
+        <div class="field"><label for="c-email">Work email</label><input id="c-email" name="email" type="email" autocomplete="email" required /></div>
+      </div>
+      <div class="contact__row">
+        <div class="field"><label for="c-company">Company or artist name</label><input id="c-company" name="company" autocomplete="organization" /></div>
+        <div class="field">
+          <label for="c-role">I am…</label>
+          <select id="c-role" name="role">
+            <option>An independent artist</option>
+            <option>A small label</option>
+            <option>A large indie label</option>
+            <option>A manager or accountant</option>
+            <option>A distributor or partner</option>
+            <option>Something else</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="c-topic">What can we help with?</label>
+        <select id="c-topic" name="topic">
+          <option>Book a demo</option>
+          <option>Pricing</option>
+          <option>Partnership</option>
+          <option>Support for an existing account</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="c-message">Message</label>
+        <textarea id="c-message" name="message" required></textarea>
+      </div>
+      <p class="small muted">We use your details only to reply to you. See our <a href="/legal/privacy/">Privacy Policy</a>.</p>
+      <div><button class="btn btn--primary" type="submit">Send message</button></div>
+      <p class="small" role="status" aria-live="polite" data-contact-status></p>
+    </form>
+
+    <aside class="contact__aside">
+      <div>
+        <p class="eyebrow">Email</p>
+        <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      </div>
+      <div>
+        <p class="eyebrow">Prefer a call?</p>
+        <p><a href={DEMO_HREF}>Book a demo</a> and we’ll walk you through Playback with your own catalogue.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Office</p>
+        <p>Playback ApS<br />Copenhagen, Denmark</p>
+        <p class="small muted"><mark class="tbc">Street address and CVR no. TBC</mark></p>
+      </div>
+    </aside>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact]');
+  const to = form?.dataset.fallbackEmail;
+  if (form && to) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const subject = `${d.get('topic')}: ${d.get('name')}${d.get('company') ? ` (${d.get('company')})` : ''}`;
+      const body = [`Name: ${d.get('name')}`, `Email: ${d.get('email')}`, `Company: ${d.get('company')}`, `Role: ${d.get('role')}`, '', String(d.get('message'))].join('\n');
+      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      form.querySelector('[data-contact-status]')!.textContent = 'Your email app should open with the message ready to send.';
+    });
+  }
+</script>
+
+<style>
+  .contact { display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--space-8); padding-bottom: var(--section-y); }
+  .contact__form { display: grid; gap: var(--space-5); }
+  .contact__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+  .contact__aside { display: grid; gap: var(--space-6); align-content: start; border-top: var(--rule-strong); padding-top: var(--space-5); }
+  .contact__aside p + p { margin-top: var(--space-2); }
+  .contact__aside .eyebrow { margin-bottom: var(--space-2); }
+  [data-contact-status]:empty { display: none; }
+  @media (max-width: 860px) { .contact, .contact__row { grid-template-columns: 1fr; } }
+</style>

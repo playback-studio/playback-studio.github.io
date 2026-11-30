@@ -1,0 +1,32 @@
+---
+// Shared frame for blog listings: page header, category filter, then the list in the slot.
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import { CATEGORIES } from '../data/blog';
+
+interface Props { title: string; eyebrow: string; lead: string; pageTitle: string; current?: string }
+const { title, eyebrow, lead, pageTitle, current } = Astro.props;
+---
+<Base title={pageTitle} description={lead} cta="Get royalty insights in your inbox" ctaNewsletter>
+  <PageHero eyebrow={eyebrow} title={title}>{lead}</PageHero>
+  <div class="container blog">
+    <nav class="cats" aria-label="Categories">
+      <a href="/blog/" aria-current={current === undefined ? 'page' : undefined}>All posts</a>
+      {Object.entries(CATEGORIES).map(([slug, label]) => (
+        <a href={`/blog/category/${slug}/`} aria-current={current === slug ? 'page' : undefined}>{label}</a>
+      ))}
+    </nav>
+    <slot />
+  </div>
+</Base>
+
+<style>
+  .blog { padding-bottom: var(--section-y); }
+  .cats { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-7); }
+  .cats a {
+    font-size: var(--text-small); font-weight: 500; color: var(--color-text);
+    border: var(--rule); border-radius: var(--radius-md); padding: var(--space-2) var(--space-4);
+  }
+  .cats a:hover { border-color: var(--color-border-strong); text-decoration: none; }
+  .cats a[aria-current='page'] { background: var(--color-text); color: var(--color-text-inverse); border-color: var(--color-text); }
+</style>

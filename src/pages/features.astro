@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import MoneyTable, { type MoneyRow } from '../components/MoneyTable.astro';
+import { DEMO_HREF } from '../site';
+
+// Draft copy: the one-line descriptions come from the site brief; the detail lists are drafts for review.
+const capabilities = [
+  {
+    id: 'ingestion', name: 'Royalty Ingestion', title: 'Every statement, in one place',
+    text: 'Collect statements from every distributor, PRO, and DSP into one place.',
+    points: [
+      ['Every source', 'Distributors, PROs, neighbouring rights, DSPs, licensees and direct sales.'],
+      ['Any format, any period', 'Monthly, quarterly or yearly reports, each read in its own layout.'],
+      ['Matched to your catalogue', 'Lines are matched to your releases, tracks and ISRCs, with anything unmatched flagged for review.'],
+    ],
+    link: { label: 'See integrations', href: '/integrations/' },
+  },
+  {
+    id: 'terms', name: 'Contract & Terms Engine', title: 'Set the deal once',
+    text: 'Model splits, caps, recoupment, and advances once — applied automatically.',
+    points: [
+      ['Splits at any level', 'Per contract, release or track, for every producer, co-writer and featured artist.'],
+      ['Gross and net', 'Pay some people from gross and others from net, exactly as agreed.'],
+      ['Recoupment and advances', 'Studio, marketing and advance costs are paid back before net shares are shared.'],
+    ],
+  },
+  {
+    id: 'allocation', name: 'Revenue Allocation', title: 'The right share for every shareholder',
+    text: 'Split earnings across shareholders by income type and territory.',
+    points: [
+      ['By income type', 'Streaming, performance, neighbouring rights, sync and physical can each follow their own terms.'],
+      ['By territory', 'Apply different rates where a contract treats markets differently.'],
+      ['Traceable to the source', 'Every allocated amount links back to the statement line it came from.'],
+    ],
+  },
+  {
+    id: 'payouts', name: 'Payouts & Cash Flow', title: 'Paid on schedule, every time',
+    text: 'Pay the right people the right amount, on schedule, with a full audit trail.',
+    points: [
+      ['Payout runs', 'See what each payee is owed, approve the run and pay on your schedule.'],
+      ['Full audit trail', 'Every change and every payment is logged, so you can answer any question about a number.'],
+      ['Cash-flow view', 'See what has come in, what is recouped and what is still to be paid out.'],
+    ],
+  },
+  {
+    id: 'reporting', name: 'Reporting & Statements', title: 'Statements people actually read',
+    text: 'Generate client-ready statements and reports your payees actually trust.',
+    points: [
+      ['One statement per payee', 'Each rights holder sees their share and exactly where it came from.'],
+      ['Recoupment shown openly', 'Costs and what has been paid back are visible, not hidden in a total.'],
+      ['Reports for you', 'Catalogue, source and payee reports for your own accounting.'],
+    ],
+  },
+];
+
+const flowRows: MoneyRow[] = [
+  { heading: 'Gross — paid before costs are recouped' },
+  { amount: 1000, name: 'Producer', role: 'Royalty recipient', share: '10 % of gross' },
+  { amount: 1000, name: 'Songwriter', role: 'Royalty recipient', share: '10 % of gross' },
+  { amount: 2000, name: 'Costs recouped', role: 'Studio and marketing costs' },
+  { heading: 'Net — paid after costs are recouped' },
+  { amount: 4500, name: 'Artist or label', role: 'Master rights owner', share: '75 % of net', highlight: true },
+  { amount: 1500, name: 'Featured artist', role: 'Royalty recipient', share: '25 % of net' },
+];
+---
+<Base title="Features" description="Royalty ingestion, a contract and terms engine, revenue allocation, payouts and statements: the full royalty lifecycle in one platform." cta="See the full royalty lifecycle in action">
+  <PageHero eyebrow="Platform" title="The full royalty lifecycle in one place">
+    From the first raw report to the last payout, Playback handles every step of royalty accounting, so you
+    spend your time on music instead of spreadsheets.
+    <Fragment slot="actions"><Button href={DEMO_HREF}>Book a demo</Button></Fragment>
+  </PageHero>
+
+  <div class="container capabilities">
+    {capabilities.map((c) => (
+      <section id={c.id} class="split" aria-labelledby={`${c.id}-title`}>
+        <div class="split__head">
+          <p class="eyebrow">{c.name}</p>
+          <h2 id={`${c.id}-title`} class="h2">{c.title}</h2>
+          <p class="muted">{c.text}</p>
+          {c.link && <p><a href={c.link.href}>{c.link.label} <span aria-hidden="true">→</span></a></p>}
+        </div>
+        <ul class="ticks">
+          {c.points.map(([b, t]) => <li><span><b>{b}.</b> <span class="muted">{t}</span></span></li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <Section id="example" eyebrow="How the money moves" title="10,000 SEK in. Split, recouped and paid out." variant="alt" wide>
+    <div class="flow">
+      <p class="muted measure">
+        An illustrative example. Producers and songwriters are paid from the gross. Studio and marketing costs are
+        <strong class="em">recouped</strong> (paid back first) before the net is shared between the artist or label and
+        the featured artist.
+      </p>
+      <MoneyTable rows={flowRows} currency="SEK" caption="How 10,000 SEK in royalties is split, recouped and paid" />
+    </div>
+  </Section>
+</Base>
+
+<style>
+  .capabilities { padding-bottom: var(--section-y); }
+  .flow { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: var(--space-8); }
+  @media (max-width: 860px) { .flow { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+
+// Draft answers. `null` answers are rendered as TBC.
+const groups: { title: string; items: { q: string; a: string | null }[] }[] = [
+  {
+    title: 'Getting started',
+    items: [
+      { q: 'Who is Playback for?', a: 'Independent artists, small labels, large indie labels, and the managers and accountants who work with them.' },
+      { q: 'How long does it take to get started?', a: 'Most customers are live in weeks: we scope your catalogue, connect your sources, set up your terms and send the first statements.' },
+      { q: 'Do you help with onboarding?', a: 'Yes. Our Nordic team imports your catalogue, contracts and income sources with you.' },
+    ],
+  },
+  {
+    title: 'Royalties and statements',
+    items: [
+      { q: 'Which income sources can Playback handle?', a: 'Distributors, PROs, neighbouring rights, DSPs, licensees, physical, merch, sync and direct sales, each in its own format and period.' },
+      { q: 'Can Playback handle recoupment and advances?', a: 'Yes. Costs and advances are recouped exactly as agreed before net shares are paid, and every statement shows what has been paid back.' },
+      { q: 'What is the difference between gross and net?', a: 'Gross is the income before costs are recouped. Net is what is left after. Some people are paid from gross, others from net.' },
+      { q: 'Who sees the statements?', a: 'Every rights holder gets their own statement showing their share and where it came from.' },
+    ],
+  },
+  {
+    title: 'Pricing and contract',
+    items: [
+      { q: 'Do you take a share of royalties?', a: null },
+      { q: 'Is there a minimum contract period?', a: null },
+    ],
+  },
+  {
+    title: 'Security and data',
+    items: [
+      { q: 'Where is my data stored?', a: null },
+      { q: 'Who owns the data?', a: null },
+    ],
+  },
+];
+---
+<Base title="FAQ" description="Answers to common questions about Playback: getting started, royalties and statements, pricing and data." cta="Still have questions? Book a live walkthrough">
+  <PageHero eyebrow="FAQ" title="Questions, answered">
+    Everything you need to know about getting started with Playback. Can’t find your answer?
+    <a href="/contact/">Contact us</a>.
+  </PageHero>
+
+  <div class="container faq-page">
+    {groups.map((g) => (
+      <section class="faq-group" aria-label={g.title}>
+        <h2 class="h3">{g.title}</h2>
+        <div class="faq">
+          {g.items.map((f) => (
+            <details>
+              <summary class="h4">{f.q}</summary>
+              <p class="muted measure">{f.a ?? <mark class="tbc">Answer TBC</mark>}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .faq-page { padding-bottom: var(--section-y); display: grid; gap: var(--space-8); }
+  .faq-group { display: grid; grid-template-columns: 16rem 1fr; gap: var(--space-6); }
+  .faq { border-top: var(--rule-strong); }
+  details { border-bottom: var(--rule); padding-block: var(--space-4); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: var(--space-4); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-weight: 400; color: var(--color-accent); }
+  details[open] summary::after { content: "−"; }
+  details p { margin-top: var(--space-3); }
+  @media (max-width: 860px) { .faq-group { grid-template-columns: 1fr; gap: var(--space-4); } }
+</style>

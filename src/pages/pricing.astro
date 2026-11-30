@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import Button from '../components/Button.astro';
-import CtaBand from '../components/CtaBand.astro';
 import { DEMO_HREF } from '../site';
 
 // MOCKUP: plan names, prices and limits are placeholders until confirmed.
@@ -14,15 +13,15 @@ const plans = [
     includes: ['Every income source on one statement', 'Splits for producers, co-writers and featured artists', 'Recoupment of your costs', 'Statements for every rights holder'],
   },
   {
-    name: 'Label',
-    for: 'Labels managing a roster and catalogue',
-    includes: ['Everything in Artist', 'Many artists and releases', 'Contract-level splits and recoupment', 'Hands-on onboarding from our Nordic team'],
+    name: 'Small Label',
+    for: 'Labels managing a growing roster and catalogue',
+    includes: ['Everything in Artist', 'Many artists and releases', 'Contract-level splits, advances and recoupment', 'Hands-on onboarding from our Nordic team'],
     featured: true,
   },
   {
-    name: 'Partner',
-    for: 'Distributors and label services',
-    includes: ['Royalty management for your artists and labels', 'One payment to one known partner', 'Statements for every rights holder', 'Partnership onboarding'],
+    name: 'Indie Label',
+    for: 'Large indie labels with a deep catalogue and many contracts',
+    includes: ['Everything in Small Label', 'Allocation by income type and territory', 'Payout approvals and a full audit trail', 'A dedicated onboarding team'],
   },
 ];
 
@@ -34,9 +33,9 @@ const faq = [
   { q: 'Is there a minimum contract period?', a: null },
 ];
 ---
-<Base title="Pricing" description="Playback pricing for artists, labels and distributors.">
-  <PageHero eyebrow="Pricing" title="Clear pricing for clear statements.">
-    Choose the plan that fits how you release music. <mark class="tbc">Pricing model TBC</mark>
+<Base title="Pricing" description="Playback pricing for independent artists, small labels and large indie labels." cta="Not sure which plan fits? Talk to our team">
+  <PageHero eyebrow="Pricing" title="Clear pricing for clear statements">
+    Choose the plan that fits the size of your catalogue. Every plan includes onboarding with our team. <mark class="tbc">Pricing model TBC</mark>
   </PageHero>
 
   <Section id="plans" eyebrow="Plans" title="Choose your plan" wide>
@@ -63,9 +62,9 @@ const faq = [
         </details>
       ))}
     </div>
+    <p class="faq__more small"><a href="/faq/">See all questions <span aria-hidden="true">→</span></a></p>
   </Section>
 
-  <CtaBand title="Not sure which plan fits?" lead="Book a demo and we will walk you through it with your own catalogue." />
 </Base>
 
 <style>
@@ -85,6 +84,8 @@ const faq = [
   summary::after { content: "+"; font-weight: 400; color: var(--color-accent-on-alt); }
   details[open] summary::after { content: "−"; }
   details p { margin-top: var(--space-3); }
+  .faq__more { margin-top: var(--space-5); font-weight: 600; }
+  .section--alt .faq__more a { color: var(--color-accent-on-alt); }
 
   @media (max-width: 860px) { .plans { grid-template-columns: 1fr; } }
 </style>

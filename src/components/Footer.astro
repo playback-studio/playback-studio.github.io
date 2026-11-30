@@ -1,30 +1,98 @@
 ---
-import { CONTACT_EMAIL } from '../site';
-const year = new Date().getFullYear();
+// Dark-purple footer. On pages with a closing band it continues that band, split by a hairline
+// (`attached`); on pages without one (Contact) it stands on its own.
+import NewsletterForm from './NewsletterForm.astro';
+import { CAPABILITIES, SOLUTIONS_BY_ROLE, SOLUTIONS_BY_NEED, LEGAL, SOCIAL } from '../site';
+
+interface Props { attached?: boolean }
+const { attached = true } = Astro.props;
+
+const columns = [
+  { heading: 'Platform', links: [
+    ...CAPABILITIES.map(({ label, href }) => ({ label, href })),
+    { label: 'Integrations', href: '/integrations/' },
+    { label: 'Pricing', href: '/pricing/' },
+  ] },
+  { heading: 'Solutions', links: [...SOLUTIONS_BY_ROLE, ...SOLUTIONS_BY_NEED] },
+  { heading: 'Resources', links: [
+    { label: 'Blog', href: '/blog/' },
+    { label: 'Guides / Learn', href: '/blog/category/guides/' },
+    { label: 'Help Center', href: '/faq/' },
+    { label: 'FAQ', href: '/faq/' },
+    { label: 'Customer Stories', href: '/about/#customers' },
+  ] },
+  { heading: 'Company', links: [
+    { label: 'About', href: '/about/' },
+    { label: 'Careers', href: '/about/#careers' },
+    { label: 'Contact', href: '/contact/' },
+    { label: 'Security & Trust', href: '/about/#security' },
+  ] },
+];
 ---
-<footer class="site-footer section--brand">
+<footer class:list={['site-footer', 'section--brand', { 'site-footer--attached': attached }]}>
   <div class="container site-footer__inner">
-    <div class="site-footer__brand">
-      <img src="/logo/playback-wordmark-beige.svg" alt="Playback" width="1578" height="355" />
-      <p class="site-footer__tagline">Your music — your business.</p>
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <img src="/logo/playback-wordmark-beige.svg" alt="Playback" width="1578" height="355" />
+        <p class="site-footer__tagline">Royalty management built for the modern music business.</p>
+      </div>
+      <div class="site-footer__news">
+        <p class="h4">Stay in the loop</p>
+        <p class="small">Get product updates and music-industry insights.</p>
+        <NewsletterForm id="footer-news" />
+      </div>
     </div>
-    <div class="site-footer__meta small">
-      <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-      <p>Playback ApS · Copenhagen, Denmark</p>
-      <p>© {year} Playback ApS</p>
+
+    <nav class="site-footer__cols" aria-label="Footer">
+      {columns.map((c) => (
+        <div>
+          <p class="eyebrow">{c.heading}</p>
+          <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+    </nav>
+
+    <div class="site-footer__legal small">
+      <ul class="site-footer__legal-links">
+        {LEGAL.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><button type="button" class="linkish" data-cookie-settings>Cookie settings</button></li>
+      </ul>
+      <ul class="site-footer__social" aria-label="Social">
+        {SOCIAL.map((s) => <li><a href={s.href} rel="me noopener" target="_blank">{s.label}</a></li>)}
+      </ul>
+      <p>© {new Date().getFullYear()} Playback ApS. All rights reserved.</p>
     </div>
   </div>
 </footer>
 
 <style>
-  /* Continues the dark-purple CtaBand above it: one band, split by a hairline. */
-  .site-footer { padding-block: 0 var(--space-8); }
-  .site-footer__inner {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-6);
-    border-top: 1px solid var(--color-border-on-dark); padding-top: var(--space-7);
-  }
+  .site-footer { padding-block: var(--space-8); }
+  .site-footer--attached { padding-top: 0; }
+  .site-footer__inner { display: grid; gap: var(--space-8); }
+  .site-footer--attached .site-footer__inner { border-top: 1px solid var(--color-border-on-dark); padding-top: var(--space-8); }
+
+  .site-footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-7); }
   .site-footer__brand img { width: 140px; height: auto; }
-  .site-footer__tagline { margin-top: var(--space-4); font-family: var(--font-display); font-style: italic; font-size: var(--text-h4); }
-  .site-footer__meta { display: grid; gap: var(--space-1); text-align: right; }
-  @media (max-width: 860px) { .site-footer__meta { text-align: left; } }
+  .site-footer__tagline {
+    margin-top: var(--space-4); max-width: 20ch;
+    font-family: var(--font-display); font-size: var(--text-h3); line-height: var(--leading-snug);
+  }
+  .site-footer__news { display: grid; gap: var(--space-2); align-content: start; flex: 0 1 28rem; }
+  .site-footer__news :global(.newsletter) { margin-top: var(--space-3); }
+
+  .site-footer__cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }
+  .site-footer__cols ul { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-2); }
+  .site-footer .site-footer__cols a { color: var(--color-text-on-brand); font-size: var(--text-small); }
+
+  .site-footer__legal {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4) var(--space-6);
+    border-top: 1px solid var(--color-border-on-dark); padding-top: var(--space-5);
+  }
+  .site-footer__legal ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+  .site-footer__legal-links { flex: 1; }
+  .site-footer .site-footer__legal a, .site-footer .linkish { color: var(--color-text-on-brand); }
+  .linkish { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .linkish:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+  @media (max-width: 860px) { .site-footer__cols { grid-template-columns: 1fr 1fr; row-gap: var(--space-7); } }
 </style>

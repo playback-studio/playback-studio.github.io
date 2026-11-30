@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import { DEMO_HREF, SOLUTIONS_BY_ROLE, SOLUTIONS_BY_NEED } from '../site';
+
+// Draft copy, adapted from the former /artists/ and /labels/ pages.
+const roles = [
+  {
+    id: 'artists', eyebrow: 'Independent Artists', title: 'You make the music. We handle the money that comes back.',
+    text: 'Collect from every source, pay everyone you work with, and show each of them exactly where their share came from.',
+    points: [
+      'All your income in one place, not just your distributor’s',
+      'Splits for producers, co-writers, featured artists and band members',
+      'Studio and marketing costs recouped before net shares are paid',
+      'A clear statement for everyone you pay',
+    ],
+  },
+  {
+    id: 'small-labels', eyebrow: 'Small Labels', title: 'Replace the royalty spreadsheet',
+    text: 'Spreadsheets break. Errors, late payments and disputes damage relationships and your artists’ trust. Playback gives every rights holder on your roster one transparent statement.',
+    points: [
+      'Income imported from every source, in its own format and period',
+      'Splits and recoupment calculated automatically, at release or track level',
+      'Statements ready every period, without building them by hand',
+      'Hands-on onboarding from our Nordic team',
+    ],
+  },
+  {
+    id: 'large-labels', eyebrow: 'Large Indie Labels', title: 'Royalty accounting that scales with your catalogue',
+    text: 'Many artists, many contracts, many sources. Playback keeps every term, cost and payout consistent across the whole catalogue, with an audit trail behind each number.',
+    points: [
+      'Contract-level terms, caps, advances and recoupment',
+      'Allocation by income type and territory',
+      'Payout runs with approvals and a full audit trail',
+      'Reports for finance alongside statements for payees',
+    ],
+  },
+  {
+    id: 'managers', eyebrow: 'Managers & Accountants', title: 'One view of every client’s royalties',
+    text: 'Keep track of income and payouts for the artists and labels you look after, and answer their questions with the statement line behind every amount.',
+    points: [
+      'Every client’s sources, splits and statements in one place',
+      'Every amount traceable to its source',
+      'Statements you can send straight to your clients',
+    ],
+  },
+];
+
+const needs = [
+  { id: 'accounting', title: 'Royalty Accounting', text: 'Turn raw reports from every source into correct amounts for every rights holder, period after period.', href: '/features/#ingestion' },
+  { id: 'payouts-tax', title: 'Payouts & Tax', text: 'Pay the right people the right amount on schedule. Tax handling per payee: <mark class="tbc">details TBC</mark>.', href: '/features/#payouts' },
+  { id: 'statement-delivery', title: 'Statement Delivery', text: 'Give every payee a clear statement that shows exactly where their money came from.', href: '/features/#reporting' },
+  { id: 'recoupment', title: 'Recoupment & Advances', text: 'Pay back studio, marketing and advance costs exactly as agreed before net shares are shared.', href: '/features/#terms' },
+];
+---
+<Base title="Solutions" description="Playback for independent artists, small labels, large indie labels, managers and accountants." cta="Find Playback matched to your workflow">
+  <PageHero eyebrow="Solutions" title="Royalty management that fits how you work">
+    Whether you release your own music or run a catalogue of thousands of tracks, Playback handles the
+    royalties from report to payout.
+  </PageHero>
+
+  <div class="container">
+    <nav class="jump" aria-label="On this page">
+      <div><p class="eyebrow">By role</p><ul>{SOLUTIONS_BY_ROLE.map((l) => <li><a href={l.href.replace('/solutions/', '')}>{l.label}</a></li>)}</ul></div>
+      <div><p class="eyebrow">By need</p><ul>{SOLUTIONS_BY_NEED.map((l) => <li><a href={l.href.replace('/solutions/', '')}>{l.label}</a></li>)}</ul></div>
+    </nav>
+  </div>
+
+  <div class="container roles">
+    {roles.map((r) => (
+      <section id={r.id} class="split" aria-labelledby={`${r.id}-title`}>
+        <div class="split__head">
+          <p class="eyebrow">{r.eyebrow}</p>
+          <h2 id={`${r.id}-title`} class="h2">{r.title}</h2>
+          <p class="muted">{r.text}</p>
+          <div class="btn-row"><Button href={DEMO_HREF} variant="secondary">Book a demo</Button></div>
+        </div>
+        <ul class="ticks">{r.points.map((p) => <li><span>{p}</span></li>)}</ul>
+      </section>
+    ))}
+  </div>
+
+  <Section id="by-need" eyebrow="By need" title="Start from the problem you need solved" variant="alt" wide>
+    <div class="needs">
+      {needs.map((n) => (
+        <div id={n.id} class="need">
+          <h3 class="h3">{n.title}</h3>
+          <p class="muted small" set:html={n.text} />
+          <a class="small need__more" href={n.href}>How it works <span aria-hidden="true">→</span></a>
+        </div>
+      ))}
+    </div>
+    <figure class="proof">
+      <blockquote class="quote">“The Playback platform has delivered exactly the level of transparency and accessibility we were looking for.”</blockquote>
+      <figcaption class="proof__by">Benjamin Fauchald &amp; Laurits Winkel, The Bank Records</figcaption>
+    </figure>
+  </Section>
+</Base>
+
+<style>
+  .jump {
+    display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-8);
+    padding-block: var(--space-5); border-block: var(--rule); margin-bottom: var(--space-8);
+  }
+  .jump ul { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+  .jump a { font-weight: 500; font-size: var(--text-small); }
+  .roles { padding-bottom: var(--section-y); }
+  .needs { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }
+  .need { border-top: var(--rule); padding-top: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+  .need__more { font-weight: 600; margin-top: auto; }
+  .section--alt .need__more { color: var(--color-accent-on-alt); }
+  @media (max-width: 960px) { .needs { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .needs { grid-template-columns: 1fr; } }
+</style>

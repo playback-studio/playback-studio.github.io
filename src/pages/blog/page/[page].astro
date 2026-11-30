@@ -1,0 +1,25 @@
+---
+// /blog/page/2/ onwards; page 1 is /blog/.
+import type { GetStaticPaths } from 'astro';
+import BlogShell from '../../../components/BlogShell.astro';
+import PostList from '../../../components/PostList.astro';
+import { getPosts } from '../../../lib/posts';
+import { PAGE_SIZE } from '../../../data/blog';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  const pages = Math.ceil(posts.length / PAGE_SIZE);
+  return Array.from({ length: Math.max(0, pages - 1) }, (_, i) => {
+    const page = i + 2;
+    return {
+      params: { page: String(page) },
+      props: { posts: posts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), page, pages },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { posts, page, pages } = Astro.props;
+---
+<BlogShell pageTitle={`Blog, page ${page}`} eyebrow="Blog" title="Royalty insights" lead={`Older posts, page ${page} of ${pages}.`}>
+  <PostList posts={posts} page={page} pages={pages} />
+</BlogShell>

@@ -1,0 +1,21 @@
+---
+// Legal pages: page header + long-form text. The closing band uses the Home headline,
+// since the site brief gives no legal-specific one.
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+
+interface Props { title: string; description: string; updated?: string }
+const { title, description, updated } = Astro.props;
+---
+<Base title={title} description={description} cta="Ready to see Playback in action?">
+  <PageHero eyebrow="Legal" title={title}>{description}</PageHero>
+  <div class="container legal">
+    <p class="small muted legal__updated">Last updated: {updated ?? <mark class="tbc">date TBC</mark>}</p>
+    <div class="prose"><slot /></div>
+  </div>
+</Base>
+
+<style>
+  .legal { padding-bottom: var(--section-y); }
+  .legal__updated { margin-bottom: var(--space-6); padding-bottom: var(--space-4); border-bottom: var(--rule); max-width: var(--measure); }
+</style>

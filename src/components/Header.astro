@@ -1,47 +1,214 @@
 ---
+// Site header: logo, four dropdown menus + Pricing, Log in, Book a demo.
+// Desktop: menus open as panels under the bar. ≤ 960 px: everything collapses into one menu panel.
 import Button from './Button.astro';
-import { DEMO_HREF } from '../site';
+import { NAV_ORDER, DEMO_HREF, LOGIN_HREF, type NavMenu, type NavLink } from '../site';
 
-const links = [
-  { href: '/artists/', label: 'For artists' },
-  { href: '/labels/', label: 'For labels' },
-  { href: '/distributors/', label: 'For distributors' },
-  { href: '/pricing/', label: 'Pricing' },
-];
+const isMenu = (i: NavMenu | NavLink): i is NavMenu => 'groups' in i;
 const here = Astro.url.pathname.replace(/\/?$/, '/');
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
 ---
-<header class="site-header container">
-  <a class="site-header__logo" href="/" aria-label="Playback, home">
-    <img src="/logo/playback-wordmark-purple.svg" alt="Playback" width="1578" height="355" />
-  </a>
-  <nav class="site-header__nav" aria-label="Main">
-    <ul>
-      {links.map((l) => <li><a href={l.href} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a></li>)}
-    </ul>
-    <Button href={DEMO_HREF}>Book a demo</Button>
-  </nav>
+<header class="site-header" data-site-header>
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href="/" aria-label="Playback, home">
+      <img src="/logo/playback-wordmark-purple.svg" alt="Playback" width="1578" height="355" />
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      <span class="menu-toggle__label">Menu</span>
+      <span class="menu-toggle__icon" aria-hidden="true"></span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main" data-site-nav>
+      <ul class="site-nav__list">
+        {NAV_ORDER.map((item) => isMenu(item) ? (
+          <li class="site-nav__item">
+            <button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls={`menu-${slug(item.label)}`} data-menu-trigger>
+              {item.label}
+              <svg class="chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+            </button>
+            <div class:list={['mega', { 'mega--featured': item.featured }]} id={`menu-${slug(item.label)}`} data-menu-panel>
+              <div class="mega__groups">
+                {item.groups.map((g) => (
+                  <div class="mega__group">
+                    <p class="eyebrow mega__heading">{g.heading}</p>
+                    <ul>
+                      {g.links.map((l) => (
+                        <li>
+                          <a href={l.href} class="mega__link">
+                            <span class="mega__label">{l.label}</span>
+                            {l.description && <span class="mega__desc">{l.description}</span>}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+                {item.more && <a class="mega__more" href={item.more.href}>{item.more.label} <span aria-hidden="true">→</span></a>}
+              </div>
+              {item.featured && (
+                <div class="mega__card">
+                  <p class="h3">{item.featured.title}</p>
+                  <p class="small">{item.featured.text}</p>
+                  <Button href={DEMO_HREF}>Book a demo</Button>
+                </div>
+              )}
+            </div>
+          </li>
+        ) : (
+          <li class="site-nav__item">
+            <a class="site-nav__trigger" href={item.href} aria-current={here === item.href ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+      <div class="site-nav__actions">
+        <a class="site-nav__login" href={LOGIN_HREF}>Log in</a>
+        <Button href={DEMO_HREF}>Book a demo</Button>
+      </div>
+    </nav>
+  </div>
 </header>
 
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  if (header) {
+    const triggers = [...header.querySelectorAll<HTMLButtonElement>('[data-menu-trigger]')];
+    const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+    const panelOf = (t: HTMLButtonElement) => document.getElementById(t.getAttribute('aria-controls')!)!;
+
+    const setMenu = (t: HTMLButtonElement, open: boolean) => {
+      t.setAttribute('aria-expanded', String(open));
+      panelOf(t).classList.toggle('is-open', open);
+    };
+    const closeMenus = (except?: HTMLButtonElement) => triggers.forEach((t) => t !== except && setMenu(t, false));
+    const setNav = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.querySelector('.menu-toggle__label')!.textContent = open ? 'Close' : 'Menu';
+      header.classList.toggle('nav-open', open);
+      if (!open) closeMenus();
+    };
+
+    triggers.forEach((t) => t.addEventListener('click', () => {
+      const open = t.getAttribute('aria-expanded') !== 'true';
+      closeMenus(t);
+      setMenu(t, open);
+    }));
+    toggle.addEventListener('click', () => setNav(toggle.getAttribute('aria-expanded') !== 'true'));
+
+    document.addEventListener('click', (e) => {
+      if (!header.contains(e.target as Node)) { closeMenus(); setNav(false); }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const open = triggers.find((t) => t.getAttribute('aria-expanded') === 'true');
+      if (open) { setMenu(open, false); open.focus(); }
+      else if (header.classList.contains('nav-open')) { setNav(false); toggle.focus(); }
+    });
+    // Close desktop panels when focus leaves them.
+    header.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (next && !header.contains(next)) closeMenus();
+    });
+    // Following an in-page anchor (e.g. /solutions/#artists while on /solutions/) should close the menu.
+    header.querySelectorAll('.mega a, .site-nav__trigger[href]').forEach((a) =>
+      a.addEventListener('click', () => { closeMenus(); setNav(false); }));
+  }
+</script>
+
 <style>
-  .site-header {
+  .site-header { position: relative; z-index: 20; background: var(--color-bg); border-bottom: var(--rule); }
+  .site-header__bar {
+    position: relative;
     display: flex; align-items: center; justify-content: space-between; gap: var(--space-5);
-    padding-block: var(--space-5);
+    padding-block: var(--space-4);
   }
   .site-header__logo { flex: none; }
   .site-header__logo img { width: var(--logo-header); height: auto; }
-  .site-header__nav { display: flex; align-items: center; gap: var(--space-6); }
-  .site-header__nav ul { display: flex; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
-  .site-header__nav ul a { color: var(--color-text); font-size: var(--text-small); font-weight: 500; }
-  .site-header__nav ul a:hover, .site-header__nav ul a[aria-current='page'] { color: var(--color-accent); }
 
-  @media (max-width: 860px) {
-    .site-header { flex-wrap: wrap; row-gap: var(--space-4); }
+  .site-nav { display: flex; align-items: center; gap: var(--space-6); flex: 1; justify-content: space-between; margin-left: var(--space-6); }
+  .site-nav__list { display: flex; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
+  .site-nav__trigger {
+    display: inline-flex; align-items: center; gap: var(--space-1);
+    font: 500 var(--text-small)/1 var(--font-sans); color: var(--color-text);
+    background: none; border: 0; cursor: pointer; padding: var(--space-3);
+    border-radius: var(--radius-md);
+  }
+  .site-nav__trigger:hover, .site-nav__trigger[aria-expanded='true'], .site-nav__trigger[aria-current='page'] { color: var(--color-accent); text-decoration: none; }
+  .chev { width: 12px; height: 12px; transition: transform var(--duration-fast) var(--ease); }
+  [aria-expanded='true'] > .chev { transform: rotate(180deg); }
+
+  .site-nav__actions { display: flex; align-items: center; gap: var(--space-5); }
+  .site-nav__login { color: var(--color-text); font-size: var(--text-small); font-weight: 500; }
+
+  /* Dropdown panel */
+  .mega { display: none; }
+  .mega.is-open { display: grid; }
+  .mega {
+    position: absolute; left: var(--gutter); right: var(--gutter); top: calc(100% - var(--space-2));
+    grid-template-columns: 1fr; gap: var(--space-6);
+    background: var(--color-surface); border: var(--rule); border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md); padding: var(--space-6);
+  }
+  .mega--featured { grid-template-columns: 1fr 18rem; }
+  .mega__groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--space-5) var(--space-6); align-content: start; }
+  .mega__group:has(.mega__desc) { grid-column: span 2; }
+  .mega__group ul { list-style: none; margin: var(--space-3) 0 0; padding: 0; border-top: var(--rule); }
+  .mega__group:has(.mega__desc) ul { columns: 2; column-gap: var(--space-6); }
+  .mega__group li { break-inside: avoid; }
+  .mega__link { display: grid; gap: 2px; padding: var(--space-3) 0; color: var(--color-text); }
+  .mega__link:hover { text-decoration: none; }
+  .mega__link:hover .mega__label { color: var(--color-accent); }
+  .mega__label { font-weight: 600; font-size: var(--text-small); }
+  .mega__desc { color: var(--color-text-muted); font-size: var(--text-small); line-height: 1.45; }
+  .mega__more { grid-column: 1 / -1; font-weight: 600; font-size: var(--text-small); padding-top: var(--space-4); border-top: var(--rule); }
+  .mega__card {
+    background: var(--color-bg-alt); border-radius: var(--radius-md); padding: var(--space-5);
+    display: grid; gap: var(--space-3); align-content: start; justify-items: start;
+  }
+
+  .menu-toggle {
+    display: none; align-items: center; gap: var(--space-3);
+    font: 600 var(--text-small)/1 var(--font-sans); color: var(--color-text);
+    background: none; border: var(--rule); border-color: var(--color-border-strong); border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4); cursor: pointer;
+  }
+  .menu-toggle__icon, .menu-toggle__icon::before {
+    display: block; width: 16px; height: 1.5px; background: currentColor; position: relative;
+    transition: transform var(--duration-fast) var(--ease);
+  }
+  .menu-toggle__icon::before { content: ""; position: absolute; top: -5px; }
+  .menu-toggle__icon { margin-top: 5px; }
+  .nav-open .menu-toggle__icon { transform: rotate(45deg); margin-top: 0; }
+  .nav-open .menu-toggle__icon::before { transform: translateY(5px) rotate(-90deg); }
+
+  @media (max-width: 1100px) {
+    .site-nav { margin-left: var(--space-4); gap: var(--space-4); }
+    .site-nav__trigger { padding-inline: var(--space-2); }
+  }
+
+  /* Mobile: one panel, menus become accordions */
+  @media (max-width: 960px) {
     .site-header__logo img { width: var(--logo-header-mobile); }
-    .site-header__nav { display: contents; }
-    .site-header__nav ul {
-      order: 3; width: 100%; gap: var(--space-5);
-      overflow-x: auto; white-space: nowrap;
-      border-top: var(--rule); padding-top: var(--space-3);
+    .menu-toggle { display: inline-flex; }
+    .site-nav {
+      display: none; position: absolute; left: 0; right: 0; top: 100%; margin: 0;
+      flex-direction: column; align-items: stretch; gap: var(--space-5);
+      background: var(--color-bg); border-bottom: var(--rule);
+      padding: var(--space-2) var(--gutter) var(--space-6);
+      max-height: calc(100dvh - 4.5rem); overflow-y: auto;
     }
+    .nav-open .site-nav { display: flex; }
+    .site-nav__list { flex-direction: column; gap: 0; }
+    .site-nav__item { border-bottom: var(--rule); }
+    .site-nav__trigger { width: 100%; justify-content: space-between; padding: var(--space-4) 0; font-size: var(--text-body); }
+    .mega, .mega--featured {
+      position: static; box-shadow: none; border: 0; background: none; padding: 0 0 var(--space-5);
+      grid-template-columns: 1fr;
+    }
+    .mega__groups { grid-template-columns: 1fr; }
+    .mega__group:has(.mega__desc) { grid-column: auto; }
+    .mega__group:has(.mega__desc) ul { columns: 1; }
+    .mega__desc { display: none; }
+    .site-nav__actions { flex-direction: row-reverse; justify-content: flex-end; }
   }
 </style>

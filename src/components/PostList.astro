@@ -1,0 +1,47 @@
+---
+// Post grid with hairline-topped entries (no cards), plus optional pagination.
+import { CATEGORIES, formatDate } from '../data/blog';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  page?: number;
+  pages?: number;
+}
+const { posts, page = 1, pages = 1 } = Astro.props;
+const pageHref = (n: number) => (n === 1 ? '/blog/' : `/blog/page/${n}/`);
+---
+{posts.length === 0 ? (
+  <p class="muted">No posts yet.</p>
+) : (
+  <ul class="posts">
+    {posts.map((p) => (
+      <li class="post">
+        <p class="post__meta small">
+          <a href={`/blog/category/${p.data.category}/`}>{CATEGORIES[p.data.category]}</a>
+          <span class="muted"> · <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></span>
+        </p>
+        <h3 class="h3"><a class="post__link" href={`/blog/${p.id}/`}>{p.data.title}</a></h3>
+        <p class="muted small">{p.data.description}</p>
+      </li>
+    ))}
+  </ul>
+)}
+{pages > 1 && (
+  <nav class="pager" aria-label="Blog pages">
+    {page > 1 ? <a href={pageHref(page - 1)} rel="prev">← Newer posts</a> : <span></span>}
+    <span class="small muted">Page {page} of {pages}</span>
+    {page < pages ? <a href={pageHref(page + 1)} rel="next">Older posts →</a> : <span></span>}
+  </nav>
+)}
+
+<style>
+  .posts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-7) var(--space-6); }
+  .post { border-top: var(--rule); padding-top: var(--space-4); display: grid; gap: var(--space-3); align-content: start; }
+  .post__meta a { font-weight: 600; }
+  .post__link { color: var(--color-text); }
+  .post__link:hover { color: var(--color-accent); text-decoration: none; }
+  .pager { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-8); padding-top: var(--space-4); border-top: var(--rule); font-weight: 600; }
+  @media (max-width: 960px) { .posts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .posts { grid-template-columns: 1fr; } }
+</style>
