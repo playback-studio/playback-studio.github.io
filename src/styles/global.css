@@ -112,8 +112,8 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .section--alt .em { color: var(--color-accent-on-alt); }
 
 /* Dark bands — max one or two per page */
-.section--dark { background: var(--color-surface-inverse); color: var(--color-text-inverse); border-top: 0; }
-.section--brand { background: var(--color-bg-brand-dark); color: var(--color-text-on-brand); border-top: 0; }
+.section--dark { --band-bg: var(--color-surface-inverse); background: var(--band-bg); color: var(--color-text-inverse); border-top: 0; }
+.section--brand { --band-bg: var(--color-bg-brand-dark); background: var(--band-bg); color: var(--color-text-on-brand); border-top: 0; }
 :is(.section--dark, .section--brand) :is(.eyebrow, .index, .quote, .em, a:not(.btn)) { color: var(--color-accent-on-dark); }
 :is(.section--dark, .section--brand) :focus-visible { outline-color: var(--color-focus-on-dark); }
 :is(.section--dark, .section--brand) .btn--secondary { color: var(--color-text-inverse); border-color: var(--color-text-inverse); }

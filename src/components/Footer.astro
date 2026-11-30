@@ -17,9 +17,11 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .site-footer { padding-block: var(--space-8); }
+  /* Continues the dark-purple CtaBand above it: one band, split by a hairline. */
+  .site-footer { padding-block: 0 var(--space-8); }
   .site-footer__inner {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-6);
+    border-top: 1px solid var(--color-border-on-dark); padding-top: var(--space-7);
   }
   .site-footer__brand img { width: 140px; height: auto; }
   .site-footer__tagline { margin-top: var(--space-4); font-family: var(--font-display); font-style: italic; font-size: var(--text-h4); }

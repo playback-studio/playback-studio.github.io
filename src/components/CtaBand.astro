@@ -1,5 +1,5 @@
 ---
-// Closing dark band (ink) with the primary call to action. Optional default slot for extra content (e.g. a timeline).
+// Closing dark-purple band that runs straight into the footer, with the primary call to action. Optional default slot for extra content (e.g. a timeline).
 import Section from './Section.astro';
 import Button from './Button.astro';
 import { CONTACT_EMAIL, DEMO_HREF } from '../site';
@@ -13,7 +13,7 @@ interface Props {
 }
 const { id = 'get-started', eyebrow = 'Getting started', title, lead, action = 'Book a demo' } = Astro.props;
 ---
-<Section id={id} eyebrow={eyebrow} title={title} variant="dark">
+<Section id={id} eyebrow={eyebrow} title={title} variant="brand">
   <slot />
   <div class="cta">
     <p class="lead">{lead}</p>

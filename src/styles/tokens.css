@@ -47,6 +47,7 @@
   --color-border-strong:   var(--pb-ink);
   --color-focus:           var(--pb-purple);
   --color-focus-on-dark:   var(--pb-lavender);
+  --color-border-on-dark:  color-mix(in srgb, var(--pb-beige) 18%, transparent); /* hairline on ink / dark purple */
 
   /* ---- Typography ---- */
   --font-display: "Instrument Serif", "Times New Roman", Georgia, serif;

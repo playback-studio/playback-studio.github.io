@@ -4,7 +4,7 @@ interface Props {
   id?: string;
   eyebrow: string;
   title: string;
-  variant?: 'default' | 'alt' | 'dark';
+  variant?: 'default' | 'alt' | 'dark' | 'brand';
   wide?: boolean;
 }
 const { id, eyebrow, title, variant = 'default', wide = false } = Astro.props;
@@ -13,7 +13,7 @@ const headingId = id ? `${id}-title` : undefined;
 <section
   id={id}
   aria-labelledby={headingId}
-  class:list={['section', { 'section--alt': variant === 'alt', 'section--dark': variant === 'dark' }]}
+  class:list={['section', { 'section--alt': variant === 'alt', 'section--dark': variant === 'dark', 'section--brand': variant === 'brand' }]}
 >
   <div class="container">
     <p class="eyebrow">{eyebrow}</p>

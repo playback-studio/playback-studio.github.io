@@ -21,11 +21,11 @@ const { steps } = Astro.props;
   }
   .timeline::before {
     content: ""; position: absolute; left: 0; right: 0; top: calc(var(--space-6) + 9px);
-    height: 1px; background: var(--color-border);
+    height: 1px; background: var(--color-border-on-dark);
   }
   li::before {
     content: ""; display: block; position: relative; width: 18px; height: 18px; border-radius: 50%;
-    border: 1.5px solid var(--color-accent-on-dark); background: var(--color-surface-inverse);
+    border: 1.5px solid var(--color-accent-on-dark); background: var(--band-bg, var(--color-surface-inverse));
     margin-bottom: var(--space-4);
   }
   li.is-current::before { background: var(--color-accent-on-dark); }
