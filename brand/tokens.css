@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Playback ApS — Design tokens (web)
+   Source of truth for colour, type, spacing and shape on playback.studio.
+   See brand/README.md for how and when to use each token.
+   Load fonts first:
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+   ========================================================================== */
+
+:root {
+  /* ---- Core brand colours (from the logo files — never alter) ---- */
+  --pb-purple:        #6B4EE6; /* Playback Purple (Purple 600) — the ONLY purple on the website: logo, CTAs, accents */
+  --pb-dark-purple:   #201430; /* Playback Dark Purple — logo, dark sections, footer */
+  --pb-beige:         #FFF7F0; /* Playback Beige — logo on dark, raised surfaces */
+
+  /* ---- Extended palette (from the 2026 deck — the "fin-tech" system) ---- */
+  --pb-ink:           #1B1A17; /* warm near-black: body text, headlines, dark cards */
+  --pb-paper:         #F3EFE6; /* default page background */
+  --pb-sand:          #EAE4D6; /* alternate section / table header / highlight panel */
+  --pb-stone:         #CFC7B6; /* hairlines, dividers, borders */
+  --pb-muted:         #6B665C; /* secondary text (AA on paper: 4.97:1) */
+  --pb-purple-700:    #5B3FD6; /* hover/pressed state of purple only */
+  /* The old logo-package purple (75 40 FF) is retired on the web. Do not use it. */
+  --pb-lavender:      #B6A6F5; /* purple text/accents ON dark backgrounds (8:1) */
+  --pb-lavender-100:  #E9E3FD; /* soft purple tint: badges, selected rows */
+
+  /* ---- Functional (use sparingly; financial status only) ---- */
+  --pb-positive:      #1F7A4D; /* paid / up */
+  --pb-negative:      #B3261E; /* failed / down */
+  --pb-warning:       #A15C00; /* pending */
+
+  /* ---- Semantic aliases (prefer these in components) ---- */
+  --color-bg:              var(--pb-paper);
+  --color-bg-alt:          var(--pb-sand);
+  --color-surface:         var(--pb-beige);
+  --color-surface-inverse: var(--pb-ink);
+  --color-bg-brand-dark:   var(--pb-dark-purple);
+  --color-text:            var(--pb-ink);
+  --color-text-muted:      var(--pb-muted);
+  --color-text-inverse:    var(--pb-paper);
+  --color-accent:          var(--pb-purple);
+  --color-accent-hover:    var(--pb-purple-700);
+  --color-accent-on-dark:  var(--pb-lavender);
+  --color-border:          var(--pb-stone);
+  --color-border-strong:   var(--pb-ink);
+  --color-focus:           var(--pb-purple);
+
+  /* ---- Typography ---- */
+  --font-display: "Instrument Serif", "Times New Roman", Georgia, serif; /* headlines, big numbers, pull quotes */
+  --font-sans:    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* body, UI, labels, data */
+
+  /* Fluid type scale (min @ 375px → max @ 1440px) */
+  --text-display: clamp(3.25rem, 2.2rem + 4.5vw, 6rem);    /* 52 → 96  hero */
+  --text-h1:      clamp(2.5rem, 1.9rem + 2.6vw, 4rem);     /* 40 → 64  page/section title */
+  --text-h2:      clamp(2rem, 1.6rem + 1.7vw, 3rem);       /* 32 → 48 */
+  --text-h3:      clamp(1.5rem, 1.3rem + 0.8vw, 2rem);     /* 24 → 32  serif card title */
+  --text-h4:      1.25rem;                                  /* 20  Inter 600 sub-head */
+  --text-lead:    clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem); /* 18 → 21 */
+  --text-body:    1.0625rem;                                /* 17 */
+  --text-small:   0.875rem;                                 /* 14 */
+  --text-eyebrow: 0.75rem;                                  /* 12  uppercase label */
+  --text-stat:    clamp(3.5rem, 2.5rem + 4.5vw, 7rem);      /* 56 → 112  hero numbers */
+
+  --leading-tight: 1.05;  /* display & headings */
+  --leading-snug:  1.25;
+  --leading-body:  1.6;
+  --tracking-display: -0.01em;
+  --tracking-eyebrow: 0.14em;
+
+  /* ---- Spacing (4px base) ---- */
+  --space-1: 0.25rem;  --space-2: 0.5rem;   --space-3: 0.75rem;  --space-4: 1rem;
+  --space-5: 1.5rem;   --space-6: 2rem;     --space-7: 3rem;     --space-8: 4rem;
+  --space-9: 6rem;     --space-10: 8rem;
+  --section-y: clamp(4rem, 3rem + 5vw, 8rem);
+
+  /* ---- Layout ---- */
+  --container: 1200px;
+  --container-narrow: 760px;
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+
+  /* ---- Shape: crisp, editorial, near-square ---- */
+  --radius-sm: 2px;
+  --radius-md: 4px;   /* buttons, inputs, cards */
+  --radius-lg: 8px;   /* large panels, images — max */
+  --rule:        1px solid var(--color-border);
+  --rule-strong: 2px solid var(--color-border-strong); /* top rule over numbered columns */
+
+  /* ---- Elevation: almost none. Prefer rules & tonal surfaces over shadows ---- */
+  --shadow-sm: 0 1px 2px rgba(27, 26, 23, 0.06);
+  --shadow-md: 0 8px 24px -12px rgba(27, 26, 23, 0.18);
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration: 250ms;
+}
+
+/* ---- Base recipes an agent can drop straight in ---- */
+html { background: var(--color-bg); color: var(--color-text); }
+body { font-family: var(--font-sans); font-size: var(--text-body); line-height: var(--leading-body); -webkit-font-smoothing: antialiased; }
+
+.pb-display, .pb-h1, .pb-h2, .pb-h3 {
+  font-family: var(--font-display); font-weight: 400;
+  line-height: var(--leading-tight); letter-spacing: var(--tracking-display);
+}
+.pb-display { font-size: var(--text-display); }
+.pb-h1 { font-size: var(--text-h1); }
+.pb-h2 { font-size: var(--text-h2); }
+.pb-h3 { font-size: var(--text-h3); line-height: var(--leading-snug); }
+.pb-h4 { font-family: var(--font-sans); font-weight: 600; font-size: var(--text-h4); line-height: var(--leading-snug); }
+
+.pb-eyebrow {
+  font-family: var(--font-sans); font-weight: 600; font-size: var(--text-eyebrow);
+  letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--color-accent);
+}
+.pb-lead  { font-size: var(--text-lead); color: var(--color-text); }
+.pb-muted { color: var(--color-text-muted); }
+.pb-quote { font-family: var(--font-display); font-style: italic; color: var(--color-accent); font-size: var(--text-h3); line-height: var(--leading-snug); }
+.pb-stat  { font-family: var(--font-display); font-size: var(--text-stat); line-height: 1; font-variant-numeric: lining-nums; }
+.pb-num   { font-variant-numeric: tabular-nums lining-nums; } /* all money/percent in tables */
+.pb-index { font-family: var(--font-display); font-size: var(--text-h2); color: var(--color-accent); line-height: 1; } /* 01 02 03 */
+
+.pb-btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font: 600 0.9375rem/1 var(--font-sans); padding: 0.875rem 1.25rem;
+  border-radius: var(--radius-md); border: 1px solid transparent; cursor: pointer; text-decoration: none;
+  transition: background var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease);
+}
+.pb-btn--primary   { background: var(--color-accent); color: #fff; }
+.pb-btn--primary:hover { background: var(--color-accent-hover); }
+.pb-btn--secondary { background: transparent; color: var(--color-text); border-color: var(--color-border-strong); }
+.pb-btn--secondary:hover { background: var(--color-text); color: var(--color-text-inverse); }
+.pb-btn:focus-visible, a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+.pb-section--dark { background: var(--pb-ink); color: var(--color-text-inverse); }
+.pb-section--dark .pb-eyebrow, .pb-section--dark .pb-index, .pb-section--dark .pb-quote { color: var(--color-accent-on-dark); }
+.pb-section--brand { background: var(--pb-dark-purple); color: var(--pb-beige); }
+.pb-section--brand .pb-eyebrow { color: var(--color-accent-on-dark); }

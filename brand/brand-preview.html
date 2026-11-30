@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playback — Digital identity preview</title>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *{box-sizing:border-box} body{margin:0}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+  section{padding:var(--section-y) 0;border-top:var(--rule)}
+  h1,h2,h3,h4,p{margin:0}
+  .stack>*+*{margin-top:var(--space-4)}
+  .head{display:flex;justify-content:space-between;align-items:center;padding:var(--space-5) 0}
+  .head img{width:132px;display:block}
+  .nav{display:flex;gap:var(--space-6);align-items:center;font-size:var(--text-small);font-weight:500}
+  .nav a:not(.pb-btn){color:var(--color-text);text-decoration:none}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--space-8);align-items:center;padding:var(--space-9) 0 var(--section-y)}
+  .hero .pb-display{margin:var(--space-4) 0 var(--space-5)}
+  .hero .pb-lead{color:var(--color-text-muted);max-width:34em}
+  .btns{display:flex;gap:var(--space-3);margin-top:var(--space-6);flex-wrap:wrap}
+  .statement{background:var(--pb-beige);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--shadow-md)}
+  .title{margin:var(--space-3) 0 var(--space-7);max-width:20ch}
+  .title.wide{max-width:none}
+  .cols{display:grid;gap:var(--space-6)} .c3{grid-template-columns:repeat(3,1fr)} .c4{grid-template-columns:repeat(4,1fr)}
+  .col{border-top:var(--rule-strong);padding-top:var(--space-4)}
+  .col .pb-index{margin-bottom:var(--space-4);display:block}
+  .col p{color:var(--color-text-muted);font-size:var(--text-small);margin-top:var(--space-2)}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--space-4)}
+  .sw{border:var(--rule);border-radius:var(--radius-md);overflow:hidden;background:var(--pb-beige)}
+  .sw div{height:88px} .sw p{padding:var(--space-3);font-size:var(--text-small);line-height:1.4} .sw b{display:block}
+  .type-row{display:grid;grid-template-columns:180px 1fr;gap:var(--space-5);padding:var(--space-4) 0;border-bottom:var(--rule);align-items:baseline}
+  .type-row small{color:var(--color-text-muted);font-size:var(--text-small)}
+  .flow{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--space-8)}
+  table{width:100%;border-collapse:collapse}
+  .money td{padding:var(--space-3) 0;border-bottom:var(--rule);vertical-align:top}
+  .money .amt{font-family:var(--font-display);font-size:2rem;width:7.5rem;line-height:1}
+  .money .who b{display:block;font-weight:600} .money .who span{color:var(--color-text-muted);font-size:var(--text-small)}
+  .money .pct{text-align:right;color:var(--color-text-muted);font-size:var(--text-small)}
+  .money .sub td{border-bottom:var(--rule-strong);padding-top:var(--space-5)}
+  .cmp th,.cmp td{text-align:left;padding:var(--space-4);border-bottom:var(--rule);font-size:var(--text-small)}
+  .cmp th{font-weight:600} .cmp td:first-child{font-weight:600}
+  .cmp td:nth-child(2){color:var(--color-text-muted)}
+  .cmp .pb{background:var(--pb-sand);font-weight:600} .cmp th.pb{color:var(--color-accent)}
+  .gap{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--space-5);align-items:center}
+  .ink{background:var(--pb-ink);color:var(--pb-paper);padding:var(--space-6);border-radius:var(--radius-md)}
+  .ink .pb-eyebrow{color:var(--pb-lavender)} .ink ol{margin:var(--space-4) 0 0;padding-left:1.2em} .ink li{padding:var(--space-2) 0} .ink li::marker{color:var(--pb-lavender);font-weight:600}
+  .arrow{width:28px;color:var(--color-accent)}
+  .tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-5);padding-top:var(--space-6)}
+  .tl:before{content:"";position:absolute;left:0;right:0;top:calc(var(--space-6) + 9px);height:1px;background:var(--pb-stone)}
+  .tl div:before{content:"";display:block;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--pb-lavender);background:var(--pb-ink);position:relative;margin-bottom:var(--space-4)}
+  .tl .on:before{background:var(--pb-lavender)}
+  .tl h3{font-family:var(--font-display);font-weight:400;font-size:1.75rem} .tl p{font-size:var(--text-small);opacity:.75;margin-top:var(--space-2)}
+  .logos{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)}
+  .logos div{display:grid;place-items:center;height:150px;border-radius:var(--radius-md);border:var(--rule)}
+  .logos img{width:60%}
+  .icons{display:flex;gap:var(--space-4);margin-top:var(--space-4);flex-wrap:wrap}
+  .icons img{width:96px;border-radius:var(--radius-md);border:var(--rule)}
+  .foot{display:flex;justify-content:space-between;align-items:end;gap:var(--space-6);flex-wrap:wrap}
+  .foot img{width:140px}
+  @media (max-width:860px){.hero,.flow,.gap{grid-template-columns:1fr}.c3,.c4,.tl{grid-template-columns:1fr 1fr}.logos{grid-template-columns:1fr}.type-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <img src="logo/svg/playback-wordmark-purple.svg" alt="Playback">
+    <nav class="nav"><a href="#">For artists</a><a href="#">For labels</a><a href="#">For distributors</a><a href="#">Pricing</a><a class="pb-btn pb-btn--primary" href="#">Book a demo</a></nav>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <p class="pb-eyebrow">Royalty management</p>
+      <h1 class="pb-display">One payment in. Every rights holder paid.</h1>
+      <p class="pb-lead">Playback collects income from every source, applies your splits and recoupment, and pays everyone involved with one clear statement. <strong style="color:var(--color-accent);font-weight:600">Your music — your business.</strong></p>
+      <div class="btns"><a class="pb-btn pb-btn--primary" href="#">Book a demo</a><a class="pb-btn pb-btn--secondary" href="#">See how splits work</a></div>
+    </div>
+    <div class="statement">
+      <p class="pb-eyebrow">Statement · Q3 2026</p>
+      <p class="pb-stat" style="margin:var(--space-3) 0 var(--space-2)">10,000</p>
+      <p style="font-weight:600">SEK received · 6 sources</p>
+      <table class="money" style="margin-top:var(--space-5)">
+        <tr><td class="amt" style="color:var(--color-accent)">4,500</td><td class="who"><b>Artist</b><span>Master owner</span></td><td class="pct pb-num">75 % of net</td></tr>
+        <tr><td class="amt">1,500</td><td class="who"><b>Featured artist</b><span>Royalty recipient</span></td><td class="pct pb-num">25 % of net</td></tr>
+        <tr><td class="amt">1,000</td><td class="who"><b>Producer</b><span>Royalty recipient</span></td><td class="pct pb-num">10 % of gross</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- NUMBERED COLUMNS -->
+<section><div class="wrap">
+  <p class="pb-eyebrow">How it works</p>
+  <h2 class="pb-h1 title">From every source to every rights holder</h2>
+  <div class="cols c4">
+    <div class="col"><span class="pb-index">01</span><h4 class="pb-h4">Connect sources</h4><p>Distributors, PROs, licensees and direct sales, each in its own format and period.</p></div>
+    <div class="col"><span class="pb-index">02</span><h4 class="pb-h4">Set splits once</h4><p>At release or track level, including recoupable costs.</p></div>
+    <div class="col"><span class="pb-index">03</span><h4 class="pb-h4">We split &amp; recoup</h4><p>Gross and net shares calculated automatically.</p></div>
+    <div class="col"><span class="pb-index">04</span><h4 class="pb-h4">Everyone is paid</h4><p>Each rights holder gets paid with a clear statement.</p></div>
+  </div>
+</div></section>
+
+<!-- BIG NUMBER + MONEY FLOW -->
+<section style="background:var(--color-bg-alt)"><div class="wrap">
+  <p class="pb-eyebrow">How the money moves</p>
+  <h2 class="pb-h1 title wide">One payment in. Every rights holder paid.</h2>
+  <div class="flow">
+    <div class="stack">
+      <p class="pb-stat">10,000</p>
+      <p style="font-weight:600">SEK in royalties, illustrative example</p>
+      <p class="pb-muted" style="font-size:var(--text-small)">From distribution, physical sales, radio airplay, sync and soft funding.</p>
+    </div>
+    <table class="money">
+      <tr class="sub"><td colspan="3"><span class="pb-eyebrow">Gross — paid before costs are recouped</span></td></tr>
+      <tr><td class="amt">1,000</td><td class="who"><b>Producer</b><span>Royalty recipient</span></td><td class="pct pb-num">10 % of gross</td></tr>
+      <tr><td class="amt">1,000</td><td class="who"><b>Songwriter</b><span>Royalty recipient</span></td><td class="pct pb-num">10 % of gross</td></tr>
+      <tr><td class="amt">2,000</td><td class="who"><b>Costs recouped</b><span>Studio and marketing costs</span></td><td class="pct"></td></tr>
+      <tr class="sub"><td colspan="3"><span class="pb-eyebrow">Net — paid after costs are recouped</span></td></tr>
+      <tr><td class="amt" style="color:var(--color-accent)">4,500</td><td class="who"><b>Artist or label</b><span>Master rights owner</span></td><td class="pct pb-num">75 % of net</td></tr>
+      <tr><td class="amt">1,500</td><td class="who"><b>Featured artist</b><span>Royalty recipient</span></td><td class="pct pb-num">25 % of net</td></tr>
+    </table>
+  </div>
+</div></section>
+
+<!-- COMPARISON -->
+<section><div class="wrap">
+  <p class="pb-eyebrow">Why Playback</p>
+  <h2 class="pb-h1 title wide">We cover every revenue stream, not just the distributor’s</h2>
+  <table class="cmp">
+    <tr><th></th><th>Typical distributor splits tool</th><th class="pb">Playback</th></tr>
+    <tr><td>Revenue covered</td><td>Only income paid out by that distributor</td><td class="pb">All income: distributors, PROs, licensees and direct sales</td></tr>
+    <tr><td>Statements</td><td>Separate figures per platform</td><td class="pb">One transparent statement per rights holder, incl. cost recoupment</td></tr>
+    <tr><td>Service</td><td>Self-serve tool</td><td class="pb">Hands-on onboarding and support from a Nordic team</td></tr>
+  </table>
+  <p class="pb-quote" style="margin-top:var(--space-7);max-width:30ch">“The Playback platform has delivered exactly the level of transparency and accessibility we were looking for.”</p>
+  <p class="pb-eyebrow" style="margin-top:var(--space-3);letter-spacing:.04em;text-transform:none;font-size:var(--text-small)">Benjamin Fauchald &amp; Laurits Winkel, The Bank Records</p>
+</div></section>
+
+<!-- GAP → SOLUTION -->
+<section style="background:var(--color-bg-alt)"><div class="wrap">
+  <p class="pb-eyebrow">The gap and the solution</p>
+  <h2 class="pb-h1 title wide">One known partner. Every rights holder paid.</h2>
+  <div class="gap">
+    <div class="stack"><p class="pb-eyebrow" style="color:var(--color-text-muted)">The gap</p><h3 class="pb-h3">An artist wants to keep their masters and sign a distribution deal…</h3><p class="pb-muted">…but has no one to handle the accounting for producers, co-writers, featured artists and band members.</p></div>
+    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17L21 12z"/></svg>
+    <div class="ink"><p class="pb-eyebrow">Solution</p><h3 class="pb-h3" style="margin-top:var(--space-3)">Distribution + Playback royalty management</h3><ol><li>The artist keeps their masters</li><li>The distributor pays one known partner</li><li>Playback pays everyone involved, with clear statements</li></ol></div>
+  </div>
+</div></section>
+
+<!-- DESIGN SYSTEM: COLOUR -->
+<section><div class="wrap">
+  <p class="pb-eyebrow">Identity · Colour</p>
+  <h2 class="pb-h2 title">Warm paper, ink text, purple as the highlighter</h2>
+  <div class="swatches">
+    <div class="sw"><div style="background:#6B4EE6"></div><p><b>Purple 600</b>#6B4EE6 · logo, CTA, accents</p></div>
+    <div class="sw"><div style="background:#201430"></div><p><b>Dark Purple</b>#201430 · logo, dark band</p></div>
+    <div class="sw"><div style="background:#FFF7F0"></div><p><b>Beige</b>#FFF7F0 · logo, cards</p></div>
+    <div class="sw"><div style="background:#1B1A17"></div><p><b>Ink</b>#1B1A17 · text</p></div>
+    <div class="sw"><div style="background:#F3EFE6"></div><p><b>Paper</b>#F3EFE6 · page</p></div>
+    <div class="sw"><div style="background:#EAE4D6"></div><p><b>Sand</b>#EAE4D6 · panels</p></div>
+    <div class="sw"><div style="background:#CFC7B6"></div><p><b>Stone</b>#CFC7B6 · rules</p></div>
+    <div class="sw"><div style="background:#6B665C"></div><p><b>Muted</b>#6B665C · secondary</p></div>
+    <div class="sw"><div style="background:#5B3FD6"></div><p><b>Purple 700</b>#5B3FD6 · hover only</p></div>
+    <div class="sw"><div style="background:#B6A6F5"></div><p><b>Lavender</b>#B6A6F5 · purple on dark</p></div>
+  </div>
+</div></section>
+
+<!-- TYPE -->
+<section><div class="wrap">
+  <p class="pb-eyebrow">Identity · Typography</p>
+  <h2 class="pb-h2 title">Instrument Serif for the voice. Inter for the facts.</h2>
+  <div class="type-row"><small>Display · Serif 96</small><p class="pb-display">Your music — your business.</p></div>
+  <div class="type-row"><small>H1 · Serif 64</small><p class="pb-h1">Royalty management, done properly</p></div>
+  <div class="type-row"><small>H3 · Serif 32</small><p class="pb-h3">Win more signings</p></div>
+  <div class="type-row"><small>H4 · Inter 600 20</small><p class="pb-h4">Spreadsheets break</p></div>
+  <div class="type-row"><small>Eyebrow · Inter 600 12</small><p class="pb-eyebrow">The case in one page</p></div>
+  <div class="type-row"><small>Body · Inter 400 17</small><p style="max-width:62ch">Errors, late payments and disputes damage relationships — and the artist’s trust in their partners. Playback replaces the spreadsheet with one transparent statement.</p></div>
+  <div class="type-row"><small>Quote · Serif italic</small><p class="pb-quote">A partnership that wins deals.</p></div>
+  <div class="type-row"><small>Stat · Serif 112</small><p class="pb-stat">25%</p></div>
+</div></section>
+
+<!-- LOGO -->
+<section><div class="wrap">
+  <p class="pb-eyebrow">Identity · Logo</p>
+  <h2 class="pb-h2 title">Approved pairings</h2>
+  <div class="logos">
+    <div style="background:var(--pb-paper)"><img src="logo/svg/playback-wordmark-purple.svg" alt="Purple on paper"></div>
+    <div style="background:var(--pb-beige)"><img src="logo/svg/playback-wordmark-dark-purple.svg" alt="Dark purple on beige"></div>
+    <div style="background:var(--pb-dark-purple)"><img src="logo/svg/playback-wordmark-beige.svg" alt="Beige on dark purple"></div>
+  </div>
+  <div class="icons">
+    <img src="logo/svg/playback-icon-purple-on-beige.svg" alt=""><img src="logo/svg/playback-icon-beige-on-purple.svg" alt=""><img src="logo/svg/playback-icon-beige-on-dark-purple.svg" alt=""><img src="logo/svg/playback-icon-purple-on-dark-purple.svg" alt=""><img src="logo/svg/playback-icon-dark-purple-on-beige.svg" alt=""><img src="logo/svg/playback-icon-dark-purple-on-purple.svg" alt="">
+  </div>
+</div></section>
+
+<!-- DARK BAND -->
+<section class="pb-section--dark" style="border:0"><div class="wrap">
+  <div class="foot">
+    <div><p class="pb-eyebrow">Getting started</p><h2 class="pb-h1" style="margin-top:var(--space-3)">Live in weeks, not months</h2></div>
+    <img src="logo/svg/playback-wordmark-beige.svg" alt="Playback">
+  </div>
+  <div class="tl">
+    <div><h3>Week 1</h3><p>Demo and scope: your catalogue, sources and rights holders</p></div>
+    <div class="on"><h3 style="color:var(--pb-lavender)">Week 2</h3><p>We connect your distributors, PROs and other income sources</p></div>
+    <div><h3>Weeks 3–4</h3><p>Splits and recoupable costs set up with our Nordic team</p></div>
+    <div><h3>Month 2</h3><p>First statements and payouts to every rights holder</p></div>
+  </div>
+  <div class="btns"><a class="pb-btn pb-btn--primary" href="#">Book a demo</a><a class="pb-btn pb-btn--secondary" style="color:var(--pb-paper);border-color:var(--pb-paper)" href="#">info@playback.studio</a></div>
+</div></section>
+</body>
+</html>
